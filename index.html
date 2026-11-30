@@ -3,619 +3,1323 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ylane Kamardine — Portfolio BUT Réseaux & Télécoms</title>
+    <title>Ylane Kamardine — Portfolio</title>
     <style>
         :root {
-            --bg: #0d1117;
-            --surface: #161b22;
-            --surface-alt: #1c2128;
-            --border: #30363d;
-            --text: #e6edf3;
-            --muted: #8b949e;
-            --accent: #10b981;
-            --accent-soft: rgba(16, 185, 129, 0.12);
+            --bg: #080808;
+            --surface: #0f1012;
+            --surface-hover: #15171a;
+            --border: #222428;
+            --text: #f3f4f6;
+            --muted: #9ca3af;
+            --accent: #38bdf8;
+            --accent-emerald: #10b981;
             --amber: #f59e0b;
-            --amber-soft: rgba(245, 158, 11, 0.12);
-            --red: #f85149;
         }
 
-        * { box-sizing: border-box; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: var(--bg);
             color: var(--text);
-            max-width: 960px;
-            margin: 0 auto;
-            padding: 40px 20px 80px;
-            line-height: 1.65;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
         }
 
-        header {
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 24px;
-            margin-bottom: 40px;
+        /* --- NAVBAR FLOTTANTE --- */
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
             display: flex;
-            flex-wrap: wrap;
             justify-content: space-between;
-            align-items: flex-end;
-            gap: 15px;
+            align-items: center;
+            padding: 22px 40px;
+            pointer-events: none;
         }
 
-        .tag-top {
-            font-family: "Consolas", "Courier New", monospace;
-            color: var(--accent);
-            font-size: 0.9rem;
-            margin-bottom: 6px;
-        }
-
-        h1 {
-            margin: 0;
-            font-size: 2rem;
-            letter-spacing: -0.5px;
-        }
-
-        .subtitle {
-            color: var(--muted);
-            margin: 6px 0 0;
-            font-size: 1rem;
-        }
-
-        nav a {
-            color: var(--muted);
+        .logo-mark {
+            pointer-events: auto;
+            font-weight: 900;
+            font-size: 1.4rem;
+            letter-spacing: -1px;
+            color: #fff;
             text-decoration: none;
-            margin-left: 18px;
-            font-size: 0.95rem;
-            transition: color 0.2s;
-        }
-
-        nav a:hover { color: var(--accent); }
-
-        .section-title {
-            font-size: 1.35rem;
-            margin-bottom: 20px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 6px;
         }
 
-        .section-title::before {
-            content: "#";
-            color: var(--accent);
-            font-family: monospace;
-        }
+        .logo-mark span { color: var(--accent); }
 
-        .tp-card {
-            background: var(--surface);
+        .nav-pill {
+            pointer-events: auto;
+            background: rgba(15, 16, 18, 0.78);
+            backdrop-filter: blur(12px);
             border: 1px solid var(--border);
+            padding: 6px;
             border-radius: 12px;
-            padding: 28px;
-        }
-
-        .tp-header {
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 18px;
-            margin-bottom: 24px;
-        }
-
-        .tp-meta {
             display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 10px;
-            font-size: 0.85rem;
+            gap: 4px;
+        }
+
+        .nav-pill a {
             color: var(--muted);
-        }
-
-        .badge {
-            font-family: monospace;
-            background: var(--accent-soft);
-            color: var(--accent);
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            padding: 3px 10px;
-            border-radius: 6px;
-            font-size: 0.82rem;
-            display: inline-block;
-            margin: 3px 4px 3px 0;
-        }
-
-        .badge-amber {
-            background: var(--amber-soft);
-            color: var(--amber);
-            border-color: rgba(245, 158, 11, 0.3);
-        }
-
-        h2.tp-title {
-            margin: 8px 0 12px;
-            font-size: 1.5rem;
-            color: #ffffff;
-        }
-
-        .kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 12px;
-            margin: 18px 0 26px;
-        }
-
-        .kpi-box {
-            background: var(--surface-alt);
-            border: 1px solid var(--border);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 7px 14px;
             border-radius: 8px;
-            padding: 14px 16px;
+            transition: all 0.2s;
         }
 
-        .kpi-value {
-            font-family: monospace;
-            font-size: 1.2rem;
-            font-weight: 700;
+        .nav-pill a:hover, .nav-pill a.active {
+            background: #ffffff;
+            color: #080808;
+        }
+
+        /* --- DOCK VERTICAL BAS DROITE --- */
+        .social-dock {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            z-index: 90;
+            background: rgba(15, 16, 18, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 10px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .social-dock a {
+            color: var(--muted);
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .social-dock a:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-2px);
+        }
+
+        /* --- HERO SECTION (REACT BITS STYLE) --- */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            overflow: hidden;
+        }
+
+        #waves-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.55;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero-name {
+            font-size: clamp(2.8rem, 7vw, 5.4rem);
+            font-weight: 800;
+            letter-spacing: -2px;
+            color: #ffffff;
+            line-height: 1.05;
+            margin-bottom: 20px;
+        }
+
+        /* Effet TrueFocus (React Bits) */
+        .true-focus {
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+            font-size: clamp(1.1rem, 2.3vw, 1.55rem);
+            font-weight: 600;
+            position: relative;
+        }
+
+        .focus-word {
+            position: relative;
+            padding: 4px 12px;
+            color: #ffffff;
+            filter: blur(3.5px);
+            opacity: 0.45;
+            transition: filter 0.45s ease, opacity 0.45s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .focus-word.active {
+            filter: blur(0px);
+            opacity: 1;
+        }
+
+        .focus-frame {
+            position: absolute;
+            pointer-events: none;
+            transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .focus-frame span {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border: 2px solid var(--accent);
+        }
+
+        .focus-frame .tl { top: -2px; left: -2px; border-right: 0; border-bottom: 0; }
+        .focus-frame .tr { top: -2px; right: -2px; border-left: 0; border-bottom: 0; }
+        .focus-frame .bl { bottom: -2px; left: -2px; border-right: 0; border-top: 0; }
+        .focus-frame .br { bottom: -2px; right: -2px; border-left: 0; border-top: 0; }
+
+        /* Badge circulaire rotatif en bas à gauche */
+        .scroll-badge {
+            position: absolute;
+            left: 40px;
+            bottom: 34px;
+            z-index: 3;
+            width: 84px;
+            height: 84px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .scroll-badge svg.ring {
+            width: 84px;
+            height: 84px;
+            animation: spinSlow 14s linear infinite;
+        }
+
+        .scroll-badge .center-icon {
+            position: absolute;
+            font-size: 1.1rem;
             color: var(--accent);
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* --- SECTIONS COMMUNES --- */
+        section {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 100px 24px;
+        }
+
+        .section-heading {
+            text-align: center;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 60px;
+            color: #fff;
+        }
+
+        /* --- SECTION WHAT I DO / CE QUE JE FAIS --- */
+        .what-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .corner-box {
+            position: relative;
+            padding: 24px 26px;
+            margin-bottom: 26px;
+            background: rgba(255, 255, 255, 0.015);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: border-color 0.25s;
+        }
+
+        .corner-box:hover { border-color: rgba(56, 189, 248, 0.35); }
+
+        .corner-box::before, .corner-box::after {
+            content: "";
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-color: #52525b;
+            border-style: solid;
+        }
+
+        .corner-box::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+        .corner-box::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+        .corner-box h3 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .corner-box p {
+            color: var(--muted);
+            font-size: 0.93rem;
+            margin-bottom: 16px;
+        }
+
+        .skillset-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #d1d5db;
+            margin-bottom: 10px;
             display: block;
         }
 
-        .kpi-label {
-            font-size: 0.84rem;
-            color: var(--muted);
+        .pills-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
-        h3 {
+        .skill-pill {
+            border: 1px solid #2e3138;
+            background: #0d0e11;
+            color: #e5e7eb;
+            font-size: 0.78rem;
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+
+        .what-right h2 {
+            font-size: clamp(2.1rem, 4vw, 2.9rem);
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .profile-card {
+            background: linear-gradient(145deg, #16181d, #0c0d10);
+            border: 1px solid #2a2d35;
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        .terminal-bar {
+            display: flex;
+            gap: 7px;
+            margin-bottom: 18px;
+        }
+
+        .terminal-bar span {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: #2e3138;
+        }
+
+        .terminal-bar span:nth-child(1) { background: #ef4444; }
+        .terminal-bar span:nth-child(2) { background: #f59e0b; }
+        .terminal-bar span:nth-child(3) { background: #10b981; }
+
+        .profile-terminal {
+            font-family: "Consolas", "Courier New", monospace;
+            font-size: 0.88rem;
+            color: #d1d5db;
+            line-height: 1.75;
+        }
+
+        .profile-terminal .cmd { color: var(--accent); }
+        .profile-terminal .val { color: var(--accent-emerald); }
+
+        /* --- TIMELINE MON PARCOURS --- */
+        .timeline {
+            position: relative;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 10px 0;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            transform: translateX(-50%);
+            background: linear-gradient(to bottom, var(--accent), var(--accent-emerald), rgba(56, 189, 248, 0.1));
+        }
+
+        .tl-item {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            margin-bottom: 54px;
+            align-items: start;
+        }
+
+        .tl-dot {
+            position: absolute;
+            left: 50%;
+            top: 6px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid var(--bg);
+            box-shadow: 0 0 14px var(--accent);
+            transform: translateX(-50%);
+        }
+
+        .tl-left { text-align: right; }
+        .tl-right { text-align: left; }
+
+        .tl-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .tl-org {
+            color: var(--accent);
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin: 2px 0;
+        }
+
+        .tl-year {
+            font-family: monospace;
+            color: var(--muted);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .tl-desc {
+            color: #d1d5db;
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+        /* --- GRILLE PROJETS (BENTO + SPOTLIGHT) --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid var(--border);
+            border-left: 1px solid var(--border);
+        }
+
+        .project-card {
+            position: relative;
+            background: var(--bg);
+            border-right: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 350px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: background 0.25s;
+        }
+
+        .project-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(350px circle at var(--x, 50%) var(--y, 50%), rgba(56, 189, 248, 0.13), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .project-card:hover::before { opacity: 1; }
+        .project-card:hover { background: var(--surface); }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .proj-num {
+            font-size: 2.3rem;
+            font-weight: 800;
+            line-height: 1;
             color: #ffffff;
-            font-size: 1.14rem;
-            margin-top: 32px;
+            letter-spacing: -1px;
+        }
+
+        .proj-meta-right { text-align: right; }
+
+        .proj-name {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .proj-role {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .proj-tags {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .proj-tags span {
+            font-family: monospace;
+            font-size: 0.72rem;
+            background: #16181d;
+            border: 1px solid #2a2d35;
+            color: var(--accent);
+            padding: 2px 7px;
+            border-radius: 5px;
+        }
+
+        .proj-thumb {
+            width: 100%;
+            height: 175px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: #111317;
+            position: relative;
+        }
+
+        .proj-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s ease;
+        }
+
+        .project-card:hover .proj-thumb img { transform: scale(1.04); }
+
+        .proj-thumb-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            font-family: monospace;
+            font-size: 0.85rem;
+            background: linear-gradient(135deg, #111317, #181b20);
+        }
+
+        .open-hint {
+            margin-top: 12px;
+            font-size: 0.82rem;
+            color: var(--accent);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* --- VUE DÉTAILLÉE D'UN PROJET (PAGE INTERNE) --- */
+        #project-detail-view {
+            display: none;
+            min-height: 100vh;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 105px 24px 90px;
+        }
+
+        #project-detail-view.active { display: block; }
+        #main-portfolio.hidden { display: none; }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 28px;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .detail-hero {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 24px;
+            margin-bottom: 32px;
+        }
+
+        .detail-kicker {
+            font-family: monospace;
+            color: var(--accent);
+            font-size: 0.88rem;
+            margin-bottom: 8px;
+        }
+
+        .detail-title {
+            font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            margin-bottom: 14px;
+        }
+
+        .detail-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .detail-badges span {
+            font-family: monospace;
+            font-size: 0.8rem;
+            padding: 4px 11px;
+            border-radius: 6px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: var(--accent);
+        }
+
+        .detail-section {
+            margin-bottom: 36px;
+        }
+
+        .detail-section h3 {
+            font-size: 1.2rem;
+            color: #fff;
             margin-bottom: 12px;
             border-left: 3px solid var(--accent);
             padding-left: 12px;
         }
 
-        h4 {
-            color: #e6edf3;
-            font-size: 1rem;
-            margin: 18px 0 8px;
+        .detail-section p {
+            color: #d1d5db;
+            margin-bottom: 14px;
         }
 
-        p { margin: 0 0 14px; color: #d0d7de; }
-
-        code {
-            font-family: "Consolas", "Courier New", monospace;
-            background: rgba(110, 118, 129, 0.2);
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-size: 0.88em;
-            color: #a5d6ff;
-        }
-
-        table {
+        .detail-table {
             width: 100%;
             border-collapse: collapse;
-            margin: 14px 0 22px;
+            margin: 14px 0 20px;
             font-size: 0.9rem;
         }
 
-        th, td {
-            text-align: left;
+        .detail-table th, .detail-table td {
             padding: 10px 12px;
             border: 1px solid var(--border);
+            text-align: left;
         }
 
-        th {
-            background: var(--surface-alt);
+        .detail-table th {
+            background: var(--surface);
             color: var(--accent);
-            font-weight: 600;
         }
 
-        .status-ok {
-            color: var(--accent);
-            font-weight: 600;
-            font-family: monospace;
-        }
-
-        .status-ko {
-            color: var(--red);
-            font-weight: 600;
-            font-family: monospace;
-        }
-
-        pre {
-            background: #090c10;
+        .code-block {
+            background: #0d0f12;
             border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 14px 16px;
-            overflow-x: auto;
+            border-radius: 10px;
+            padding: 16px;
             font-family: "Consolas", "Courier New", monospace;
             font-size: 0.86rem;
             color: #a5d6ff;
-            margin: 10px 0 18px;
-            line-height: 1.5;
+            overflow-x: auto;
+            margin: 12px 0 18px;
+            line-height: 1.55;
         }
 
-        .trouble-grid {
+        .galere-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 14px;
-            margin: 14px 0 22px;
+            gap: 16px;
         }
 
-        .note-box {
-            background: rgba(245, 158, 11, 0.07);
+        .galere-card {
+            background: rgba(245, 158, 11, 0.06);
             border: 1px solid rgba(245, 158, 11, 0.25);
             border-left: 3px solid var(--amber);
-            padding: 14px 16px;
-            border-radius: 8px;
-            font-size: 0.92rem;
-        }
-
-        .note-box strong {
-            color: var(--amber);
-            display: block;
-            margin-bottom: 4px;
-        }
-
-        .gallery-hint {
-            font-size: 0.86rem;
-            color: var(--muted);
-            margin-bottom: 12px;
-        }
-
-        .gallery {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 22px;
-            margin-top: 12px;
-        }
-
-        figure {
-            margin: 0;
-            background: var(--surface-alt);
-            border: 1px solid var(--border);
             border-radius: 10px;
-            overflow: hidden;
-            cursor: zoom-in;
-            transition: border-color 0.2s;
+            padding: 16px 18px;
         }
 
-        figure:hover {
-            border-color: var(--accent);
-        }
-
-        figure img {
-            width: 100%;
-            height: auto;
+        .galere-card strong {
             display: block;
-            background: #090c10;
-        }
-
-        figcaption {
-            padding: 12px 16px;
-            font-size: 0.9rem;
-            color: #c9d1d9;
-            border-top: 1px solid var(--border);
-        }
-
-        .retenu-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 14px;
-            margin-top: 14px;
-        }
-
-        .retenu-item {
-            background: var(--surface-alt);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 16px;
-        }
-
-        .retenu-item strong {
-            display: block;
-            color: var(--accent);
+            color: var(--amber);
             margin-bottom: 6px;
         }
 
-        .comp-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 12px;
+        .appris-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
         }
 
-        .comp-pill {
-            background: var(--surface-alt);
+        .appris-card {
+            background: var(--surface);
             border: 1px solid var(--border);
-            color: #e6edf3;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
+            border-left: 3px solid var(--accent-emerald);
+            border-radius: 10px;
+            padding: 16px 18px;
         }
 
+        .appris-card strong {
+            display: block;
+            color: var(--accent-emerald);
+            margin-bottom: 6px;
+        }
+
+        .screenshots-stack {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        .shot-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: zoom-in;
+        }
+
+        .shot-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .shot-card figcaption {
+            padding: 13px 16px;
+            font-size: 0.9rem;
+            color: #d1d5db;
+            border-top: 1px solid var(--border);
+        }
+
+        /* --- CONTACT FOOTER --- */
+        .contact-box {
+            text-align: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 48px 24px;
+        }
+
+        .contact-box p {
+            color: var(--muted);
+            max-width: 520px;
+            margin: 0 auto 24px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: #fff;
+            color: #080808;
+            font-weight: 700;
+            padding: 12px 26px;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .cta-btn:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Lightbox */
         .lightbox {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.88);
+            background: rgba(0, 0, 0, 0.9);
             z-index: 9999;
             align-items: center;
             justify-content: center;
             flex-direction: column;
-            padding: 24px;
+            padding: 20px;
             cursor: zoom-out;
         }
 
         .lightbox.active { display: flex; }
+        .lightbox img { max-width: 94vw; max-height: 82vh; border-radius: 8px; border: 1px solid var(--border); }
+        .lightbox-caption { color: #fff; margin-top: 12px; text-align: center; max-width: 780px; }
 
-        .lightbox img {
-            max-width: 94vw;
-            max-height: 82vh;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background: #090c10;
-        }
-
-        .lightbox-caption {
-            color: #e6edf3;
-            margin-top: 12px;
-            font-size: 0.95rem;
-            text-align: center;
-            max-width: 780px;
-        }
-
-        footer {
-            margin-top: 50px;
-            padding-top: 20px;
-            border-top: 1px solid var(--border);
-            color: var(--muted);
-            font-size: 0.9rem;
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
+        @media (max-width: 850px) {
+            .what-grid { grid-template-columns: 1fr; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .timeline::before { left: 16px; }
+            .tl-item { grid-template-columns: 1fr; padding-left: 40px; gap: 8px; }
+            .tl-dot { left: 16px; }
+            .tl-left { text-align: left; }
+            .top-bar { padding: 16px 20px; }
+            .scroll-badge { display: none; }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <div>
-            <div class="tag-top">~/but-rt/portfolio</div>
-            <h1>Ylane Kamardine</h1>
-            <p class="subtitle">Étudiant en 1re année de BUT Réseaux & Télécommunications — IUT de La Réunion</p>
-        </div>
-        <nav>
-            <a href="#projets">Travaux Pratiques</a>
-            <a href="#competences">Compétences</a>
-            <a href="#contact">Contact</a>
+    <!-- BARRE DE NAVIGATION -->
+    <header class="top-bar">
+        <a href="#accueil" class="logo-mark" onclick="closeProject()">YK<span>.</span></a>
+        <nav class="nav-pill">
+            <a href="#accueil" onclick="closeProject()">Accueil</a>
+            <a href="#competences" onclick="closeProject()">Compétences</a>
+            <a href="#parcours" onclick="closeProject()">Parcours</a>
+            <a href="#projets" onclick="closeProject()">Projets</a>
+            <a href="#contact" onclick="closeProject()">Contact</a>
         </nav>
     </header>
 
-    <main id="projets">
-        <h2 class="section-title">Travaux Pratiques & Réalisations</h2>
+    <!-- DOCK FLOTTANT BAS DROITE -->
+    <aside class="social-dock" aria-label="Réseaux et contact">
+        <a href="https://github.com/Tiide7" target="_blank" title="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+        <a href="#contact" onclick="closeProject()" title="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </a>
+        <a href="mailto:ton.email@exemple.com" title="Email">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </a>
+    </aside>
 
-        <article class="tp-card">
-            <div class="tp-header">
-                <div class="tp-meta">
-                    <span>Ressource R1.03 — Réseaux locaux et équipements actifs</span>
-                    <span>•</span>
-                    <span>Réalisé en binôme sur baie physique</span>
+    <!-- ========================================================= -->
+    <!-- VUE PRINCIPALE DU PORTFOLIO                               -->
+    <!-- ========================================================= -->
+    <div id="main-portfolio">
+
+        <!-- 1. HERO SECTION -->
+        <section class="hero" id="accueil">
+            <canvas id="waves-canvas"></canvas>
+            <div class="hero-content">
+                <h1 class="hero-name">Ylane Kamardine</h1>
+                <div class="true-focus" id="true-focus">
+                    <span class="focus-word active">Réseaux</span>
+                    <span class="focus-word">Télécoms</span>
+                    <span class="focus-word">Cybersécurité</span>
+                    <div class="focus-frame" id="focus-frame">
+                        <span class="tl"></span><span class="tr"></span>
+                        <span class="bl"></span><span class="br"></span>
+                    </div>
                 </div>
-                <h2 class="tp-title">TP n°2 : Segmentation VLAN, lien Trunk 802.1Q et sécurisation VTY par ACL</h2>
+            </div>
+
+            <a href="#competences" class="scroll-badge" aria-label="Défiler vers le bas">
+                <svg class="ring" viewBox="0 0 100 100">
+                    <defs>
+                        <path id="circlePath" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"/>
+                    </defs>
+                    <text fill="#d1d5db" font-size="10.5" font-weight="700" letter-spacing="2.8">
+                        <textPath href="#circlePath">SCROLL • DOWN • PORTFOLIO •</textPath>
+                    </text>
+                </svg>
+                <span class="center-icon">↓</span>
+            </a>
+        </section>
+
+        <!-- 2. CE QUE JE FAIS / COMPÉTENCES -->
+        <section id="competences">
+            <div class="what-grid">
                 <div>
-                    <span class="badge">Switchs Cisco Gigabit</span>
-                    <span class="badge">VLAN & Trunk 802.1Q</span>
-                    <span class="badge">SVI & Telnet</span>
-                    <span class="badge">ACL Standard</span>
-                    <span class="badge badge-amber">Linux & Windows</span>
+                    <div class="corner-box">
+                        <h3>Réseaux & Infrastructures</h3>
+                        <p>
+                            Configuration d'équipements actifs sur baie physique, segmentation VLAN, agrégation 802.1Q, routage et sécurisation des accès d'administration par listes de contrôle d'accès (ACL).
+                        </p>
+                        <span class="skillset-label">Compétences & Outils</span>
+                        <div class="pills-wrap">
+                            <span class="skill-pill">Cisco IOS</span>
+                            <span class="skill-pill">VLAN / 802.1Q</span>
+                            <span class="skill-pill">ACL & VTY</span>
+                            <span class="skill-pill">Wireshark</span>
+                            <span class="skill-pill">Packet Tracer</span>
+                            <span class="skill-pill">iproute2 / netsh</span>
+                        </div>
+                    </div>
+
+                    <div class="corner-box">
+                        <h3>Systèmes & Développement</h3>
+                        <p>
+                            Administration de serveurs sous Linux Debian, déploiement de services web Apache2, automatisation en ligne de commande et programmation applicative.
+                        </p>
+                        <span class="skillset-label">Compétences & Outils</span>
+                        <div class="pills-wrap">
+                            <span class="skill-pill">Linux Debian / Kali</span>
+                            <span class="skill-pill">Apache2</span>
+                            <span class="skill-pill">Python</span>
+                            <span class="skill-pill">Langage C</span>
+                            <span class="skill-pill">HTML / CSS</span>
+                            <span class="skill-pill">Git / GitHub</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="what-right">
+                    <h2>Ce que je fais</h2>
+                    <div class="profile-card">
+                        <div class="terminal-bar">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="profile-terminal">
+                            <div><span class="cmd">ylane@iut-rt:~$</span> whoami</div>
+                            <div class="val">Étudiant en 1re année de BUT Réseaux & Télécoms</div>
+                            <br>
+                            <div><span class="cmd">ylane@iut-rt:~$</span> cat localisation.txt</div>
+                            <div>IUT de La Réunion — Campus de Saint-Pierre</div>
+                            <br>
+                            <div><span class="cmd">ylane@iut-rt:~$</span> cat objectif.txt</div>
+                            <div>Spécialisation Réseaux Opérateurs & Multimédia (ROM), manipulation d'infrastructures physiques et administration système.</div>
+                        </div>
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <div class="kpi-grid">
-                <div class="kpi-box">
-                    <span class="kpi-value">2 Switchs</span>
-                    <span class="kpi-label">Cisco 28 ports Gigabit en baie</span>
+        <!-- 3. MON PARCOURS (TIMELINE) -->
+        <section id="parcours">
+            <h2 class="section-heading">Mon Parcours</h2>
+            <div class="timeline">
+                <div class="tl-item">
+                    <div class="tl-dot"></div>
+                    <div class="tl-left">
+                        <div class="tl-title">BUT Réseaux & Télécommunications</div>
+                        <div class="tl-org">IUT de La Réunion — Saint-Pierre</div>
+                        <div class="tl-year">2026 — Présent</div>
+                    </div>
+                    <div class="tl-right tl-desc">
+                        Première année de Bachelor Universitaire de Technologie : architecture des réseaux locaux, configuration de commutateurs Cisco en baie physique, administration Linux, programmation en C et télécommunications.
+                    </div>
                 </div>
-                <div class="kpi-box">
-                    <span class="kpi-value">4 VLANs</span>
-                    <span class="kpi-label">Cloisonnement niveau 2 + gestion</span>
+
+                <div class="tl-item">
+                    <div class="tl-dot"></div>
+                    <div class="tl-left tl-desc">
+                        Première année universitaire axée sur l'algorithmique, la programmation en Python et C, l'architecture des processeurs, le développement web HTML/CSS et les mathématiques appliquées.
+                    </div>
+                    <div class="tl-right">
+                        <div class="tl-title">Licence 1 Informatique</div>
+                        <div class="tl-org">Université de Perpignan</div>
+                        <div class="tl-year">2025 — 2026</div>
+                    </div>
                 </div>
-                <div class="kpi-box">
-                    <span class="kpi-value">6 Postes</span>
-                    <span class="kpi-label">Clients mixtes Linux & Windows</span>
-                </div>
-                <div class="kpi-box">
-                    <span class="kpi-value">ACL VTY</span>
-                    <span class="kpi-label">Accès restreint au VLAN 99</span>
-                </div>
-            </div>
 
-            <h3>1. Contexte et plan d'adressage</h3>
-            <p>
-                Ce TP consistait à déployer et sécuriser un réseau local segmenté sur <strong>matériel physique en salle de TP</strong> (deux commutateurs Cisco SW1 et SW2 reliés entre eux et six postes clients sous Linux et Windows), afin de cloisonner les flux par groupes d'utilisateurs et de protéger l'administration distante.
-            </p>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>VLAN</th>
-                        <th>Nom</th>
-                        <th>Sous-réseau IP</th>
-                        <th>SVI SW1 / SW2</th>
-                        <th>Plage de ports</th>
-                        <th>Postes raccordés</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>VLAN 10</strong></td>
-                        <td><code>personnels</code></td>
-                        <td>172.17.10.0 /24</td>
-                        <td>.11 / .12</td>
-                        <td>Gi1/0/11 – Gi1/0/17</td>
-                        <td>PC1 (.21) & PC4 (.24) — Windows</td>
-                    </tr>
-                    <tr>
-                        <td><strong>VLAN 20</strong></td>
-                        <td><code>etudiants</code></td>
-                        <td>172.17.20.0 /24</td>
-                        <td>.11 / .12</td>
-                        <td>Gi1/0/18 – Gi1/0/24</td>
-                        <td>PC2 (.22) & PC5 (.25) — Linux</td>
-                    </tr>
-                    <tr>
-                        <td><strong>VLAN 30</strong></td>
-                        <td><code>invites</code></td>
-                        <td>172.17.30.0 /24</td>
-                        <td>.11 / .12</td>
-                        <td>Gi1/0/6 – Gi1/0/10</td>
-                        <td>PC3 (.23) & PC6 (.26) — Linux</td>
-                    </tr>
-                    <tr>
-                        <td><strong>VLAN 99</strong></td>
-                        <td><code>gestion</code> (natif)</td>
-                        <td>172.17.99.0 /24</td>
-                        <td>.11 / .12</td>
-                        <td>Gi1/0/2 – Gi1/0/5</td>
-                        <td>Poste d'administration (.23 / .30)</td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <h3>2. Démarche technique étape par étape</h3>
-
-            <h4>A. Audit initial et durcissement des ports (Port Hardening)</h4>
-            <p>
-                Après vérification de l'état vierge des switchs (<code>show running-config</code> et <code>show vlan brief</code>), j'ai désactivé par sécurité l'ensemble des 28 ports (<code>shutdown</code>), nommé les équipements (<code>hostname SW1</code> et <code>SW2</code>) et réactivé uniquement les interfaces utiles en mode <code>access</code>.
-            </p>
-
-            <h4>B. Création des VLANs, sauvegarde NVRAM et lien Trunk 802.1Q</h4>
-            <p>
-                J'ai créé et nommé les 4 VLANs sur les deux commutateurs, affecté les plages d'interfaces via <code>interface range</code> et sauvegardé la configuration en mémoire non volatile (<code>copy running-config startup-config</code>). L'interconnexion <code>gi1/0/1</code> a ensuite été configurée en mode <code>trunk</code> 802.1Q avec le <strong>VLAN 99 comme VLAN natif</strong> (en remplacement du VLAN 1 par défaut) :
-            </p>
-
-<pre>SW1(config)# interface gi1/0/1
-SW1(config-if)# switchport mode trunk
-SW1(config-if)# switchport trunk allowed vlan 10,20,30,99
-SW1(config-if)# switchport trunk native vlan 99
-SW1(config-if)# no shutdown
-SW1# copy running-config startup-config</pre>
-
-            <h4>C. Adressage en ligne de commande et matrice de tests L2/L3</h4>
-            <p>
-                J'ai configuré les adresses IP statiques en ligne de commande sur Windows (<code>netsh interface ip set address</code>) et Linux (<code>ip addr flush</code> puis <code>ip addr add</code>), puis validé le comportement du réseau :
-            </p>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Test effectué</th>
-                        <th>Source → Destination</th>
-                        <th>Résultat</th>
-                        <th>Explication technique</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Même VLAN, 2 switchs différents</td>
-                        <td>PC2 (VLAN 20) → PC5 (VLAN 20)</td>
-                        <td><span class="status-ok">SUCCÈS (0% perte)</span></td>
-                        <td>Le lien Trunk 802.1Q transporte le trafic étiqueté du VLAN 20 entre SW1 et SW2.</td>
-                    </tr>
-                    <tr>
-                        <td>VLANs différents, même switch</td>
-                        <td>PC2 (VLAN 20) → PC1 (VLAN 10)</td>
-                        <td><span class="status-ko">BLOQUÉ</span></td>
-                        <td>Cloisonnement strict de niveau 2 : pas de communication inter-VLAN sans routeur.</td>
-                    </tr>
-                    <tr>
-                        <td>Bascule port PC1 en VLAN 20 (IP inchangée)</td>
-                        <td>PC2 (172.17.20.22) → PC1 (172.17.10.21)</td>
-                        <td><span class="status-ko">BLOQUÉ</span></td>
-                        <td>Même VLAN 20 (niveau 2 OK), mais sous-réseaux IP différents (niveau 3 bloqué).</td>
-                    </tr>
-                    <tr>
-                        <td>Réadressage IP de PC1 en 172.17.20.21/24</td>
-                        <td>PC2 (VLAN 20) → PC1 (VLAN 20)</td>
-                        <td><span class="status-ok">SUCCÈS (ARP + Ping)</span></td>
-                        <td>Même VLAN et même sous-réseau : résolution MAC par ARP et ping fonctionnels.</td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <h4>D. Détection d'une faille Telnet et sécurisation par ACL</h4>
-            <p>
-                Une fois les SVI et l'accès Telnet activés, j'ai constaté que n'importe quel poste utilisateur (depuis le VLAN 10 sur PuTTY ou le VLAN 30 sous Linux) pouvait ouvrir une session Telnet sur le switch. J'ai donc appliqué une <strong>ACL standard</strong> sur les lignes <code>vty 0 15</code> pour autoriser uniquement le réseau d'administration <code>172.17.99.0/24</code> :
-            </p>
-
-<pre>SW1(config)# access-list 1 permit 172.17.99.0 0.0.0.255
-SW1(config)# line vty 0 15
-SW1(config-line)# access-class 1 in</pre>
-
-            <h3>3. Difficultés rencontrées et solutions</h3>
-            <div class="trouble-grid">
-                <div class="note-box">
-                    <strong>1. Adaptation matérielle (FastEthernet vs Gigabit)</strong>
-                    Le sujet indiquait des ports <code>fa0/1-24</code>, mais les commutateurs de notre baie utilisaient 28 ports Gigabit (<code>gi1/0/1-28</code>). J'ai contrôlé les interfaces via <code>show ip interface brief</code> et adapté toute la configuration en <code>gi1/0/x</code>.
-                </div>
-                <div class="note-box">
-                    <strong>2. Syntaxe iproute2 sous Linux (dev eno1)</strong>
-                    L'oubli du mot-clé <code>dev</code> dans <code>ip addr add</code> avait renvoyé une erreur de syntaxe. J'ai corrigé la commande avec <code>sudo ip addr add 172.17.30.23/24 dev eno1</code> et vérifié l'état de l'interface avec <code>ip a</code>.
+                <div class="tl-item">
+                    <div class="tl-dot"></div>
+                    <div class="tl-left">
+                        <div class="tl-title">Baccalauréat Général</div>
+                        <div class="tl-org">Mayotte — Spécialités Maths & NSI</div>
+                        <div class="tl-year">2025</div>
+                    </div>
+                    <div class="tl-right tl-desc">
+                        Obtention du baccalauréat avec les spécialités Mathématiques et Numérique et Sciences Informatiques (NSI), posant les bases de la logique réseau et de la programmation.
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <h3>4. Captures d'écran et preuves de réalisation</h3>
-            <p class="gallery-hint">Clique sur une image pour l'afficher en plein écran.</p>
-            <div class="gallery">
-                <figure onclick="openLightbox(this)">
-                    <img src="images/baie-brassage.jpg" alt="Câblage des switchs Cisco dans la baie">
-                    <figcaption>Installation physique et brassage des câbles RJ45 sur les deux commutateurs Cisco de la salle de TP.</figcaption>
-                </figure>
-                <figure onclick="openLightbox(this)">
-                    <img src="images/show-trunk.png" alt="Vérification du lien Trunk 802.1Q">
-                    <figcaption>Résultat de <code>show interfaces trunk</code> sur SW1 : le port Gi1/0/1 est actif en 802.1q avec le VLAN natif 99.</figcaption>
-                </figure>
-                <figure onclick="openLightbox(this)">
-                    <img src="images/test-acl.png" alt="Test de connectivité ICMP inter-switch sur VLAN 99">
-                    <figcaption>Validation de la connectivité inter-switch sur le VLAN de gestion 99 : <code>ping 172.17.99.12</code> depuis SW1 réussi à 100 % (5/5).</figcaption>
-                </figure>
+        <!-- 4. MES PROJETS (GRILLE BENTO CLIQUABLE) -->
+        <section id="projets">
+            <h2 class="section-heading">Mes Projets</h2>
+            <div class="projects-grid">
+
+                <!-- PROJET 01 (COMPLET & CLIQUABLE) -->
+                <article class="project-card" onclick="openProject('vlan')">
+                    <div class="card-top">
+                        <span class="proj-num">01</span>
+                        <div class="proj-meta-right">
+                            <div class="proj-name">Architecture VLAN & ACL</div>
+                            <div class="proj-role">TP Réseaux sur baie Cisco</div>
+                            <div class="proj-tags">
+                                <span>Cisco IOS</span>
+                                <span>802.1Q</span>
+                                <span>ACL</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="proj-thumb">
+                        <img src="images/baie-brassage.jpg" alt="Baie de brassage Cisco">
+                    </div>
+                    <div class="open-hint">
+                        <span>Cliquer pour voir le projet complet</span>
+                        <span>→</span>
+                    </div>
+                </article>
+
+                <!-- PROJET 02 (APERÇU) -->
+                <article class="project-card" onclick="openProject('apache')">
+                    <div class="card-top">
+                        <span class="proj-num">02</span>
+                        <div class="proj-meta-right">
+                            <div class="proj-name">Serveur Web Apache2</div>
+                            <div class="proj-role">Administration Linux & Web</div>
+                            <div class="proj-tags">
+                                <span>Debian</span>
+                                <span>Apache2</span>
+                                <span>HTML/CSS</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="proj-thumb">
+                        <div class="proj-thumb-placeholder">
+                            <span>/var/www/html</span>
+                            <small style="margin-top:6px; color:#38bdf8;">Cliquer pour aperçu →</small>
+                        </div>
+                    </div>
+                    <div class="open-hint">
+                        <span>Voir la fiche projet</span>
+                        <span>→</span>
+                    </div>
+                </article>
+
+                <!-- PROJET 03 (APERÇU) -->
+                <article class="project-card" onclick="openProject('portfolio')">
+                    <div class="card-top">
+                        <span class="proj-num">03</span>
+                        <div class="proj-meta-right">
+                            <div class="proj-name">Portfolio Web & GitHub</div>
+                            <div class="proj-role">Développement & Hébergement</div>
+                            <div class="proj-tags">
+                                <span>HTML/CSS</span>
+                                <span>JS Canvas</span>
+                                <span>GitHub Pages</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="proj-thumb">
+                        <div class="proj-thumb-placeholder">
+                            <span>tiide7.github.io/portfolio</span>
+                            <small style="margin-top:6px; color:#10b981;">En ligne →</small>
+                        </div>
+                    </div>
+                    <div class="open-hint">
+                        <span>Voir la fiche projet</span>
+                        <span>→</span>
+                    </div>
+                </article>
+
             </div>
+        </section>
 
-            <h3>5. Ce que j'ai retenu de ce TP</h3>
-            <div class="retenu-grid">
-                <div class="retenu-item">
-                    <strong>Niveau 2 vs Niveau 3</strong>
-                    Deux machines dans le même VLAN mais sur des sous-réseaux IP différents ne communiquent pas sans routage. À l'inverse, deux machines sur le même sous-réseau IP mais dans deux VLANs différents sont totalement isolées par le switch.
-                </div>
-                <div class="retenu-item">
-                    <strong>Rôle de l'étiquetage 802.1Q</strong>
-                    Un port <code>access</code> transporte le trafic d'un seul VLAN sans étiquette, alors qu'un lien <code>trunk</code> insère un tag de 4 octets (TPID <code>0x8100</code> + VLAN ID) pour faire passer plusieurs VLANs sur un seul câble entre deux switchs.
-                </div>
-                <div class="retenu-item">
-                    <strong>Sécurisation d'administration</strong>
-                    Activer un mot de passe sur les lignes VTY ne suffit pas : il faut isoler le VLAN de gestion du trafic utilisateur, changer le VLAN natif par défaut et filtrer les adresses IP autorisées via une ACL (et privilégier SSH en production).
-                </div>
+        <!-- 5. CONTACT -->
+        <section id="contact">
+            <div class="contact-box">
+                <h2 class="section-heading" style="margin-bottom: 16px;">Me Contacter</h2>
+                <p>
+                    Disponible pour échanger autour des réseaux, des télécommunications ou d'une future opportunité de stage ou d'alternance.
+                </p>
+                <a href="mailto:ton.email@exemple.com" class="cta-btn">Envoyer un e-mail</a>
             </div>
+        </section>
 
-            <div id="competences">
-                <h3>6. Compétences techniques mobilisées</h3>
-                <div class="comp-list">
-                    <span class="comp-pill">Administration Cisco IOS (CLI)</span>
-                    <span class="comp-pill">Segmentation VLAN & Trunk 802.1Q</span>
-                    <span class="comp-pill">Durcissement de ports & ACL VTY</span>
-                    <span class="comp-pill">Brassage physique en baie</span>
-                    <span class="comp-pill">Configuration réseau Linux (iproute2) & Windows (netsh)</span>
-                </div>
-            </div>
-        </article>
-    </main>
+    </div>
 
-    <footer id="contact">
-        <span>Ylane Kamardine — BUT Réseaux & Télécommunications (IUT de La Réunion)</span>
-        <span>Contact : yl.kamardine@gmail.com</span>
-    </footer>
+    <!-- ========================================================= -->
+    <!-- VUE DÉTAILLÉE D'UN PROJET (S'OUVRE AU CLIC SUR UNE CARTE) -->
+    <!-- ========================================================= -->
+    <div id="project-detail-view">
+        <button class="back-btn" onclick="closeProject()">← Retour aux projets</button>
+        <div id="detail-content"></div>
+    </div>
 
+    <!-- LIGHTBOX POUR AGRANDIR LES CAPTURES -->
     <div class="lightbox" id="lightbox" onclick="closeLightbox()">
         <img id="lightbox-img" src="" alt="Capture agrandie">
         <div class="lightbox-caption" id="lightbox-caption"></div>
     </div>
 
     <script>
+        /* --- 1. ANIMATION VAGUES (FOND HERO) --- */
+        const canvas = document.getElementById('waves-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, tick = 0;
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function drawWaves() {
+            ctx.clearRect(0, 0, width, height);
+            const lines = 14;
+            for (let i = 0; i < lines; i++) {
+                ctx.beginPath();
+                const alpha = 0.08 + (i / lines) * 0.22;
+                ctx.strokeStyle = `rgba(180, 210, 235, ${alpha})`;
+                ctx.lineWidth = 1.1;
+
+                for (let x = 0; x <= width; x += 12) {
+                    const y = height * 0.62
+                        + Math.sin(x * 0.0035 + tick + i * 0.18) * (45 + i * 4)
+                        + Math.cos(x * 0.002 - tick * 0.7) * 25;
+                    if (x === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+            }
+            tick += 0.012;
+            requestAnimationFrame(drawWaves);
+        }
+        drawWaves();
+
+        /* --- 2. EFFET TRUEFOCUS (CADRE SUR LES MOTS CLÉS) --- */
+        const words = document.querySelectorAll('.focus-word');
+        const frame = document.getElementById('focus-frame');
+        const focusContainer = document.getElementById('true-focus');
+        let currentIndex = 0;
+
+        function moveFocusFrame(index) {
+            words.forEach((w, i) => w.classList.toggle('active', i === index));
+            const target = words[index];
+            const parentRect = focusContainer.getBoundingClientRect();
+            const rect = target.getBoundingClientRect();
+
+            frame.style.left = (rect.left - parentRect.left) + 'px';
+            frame.style.top = (rect.top - parentRect.top) + 'px';
+            frame.style.width = rect.width + 'px';
+            frame.style.height = rect.height + 'px';
+        }
+
+        words.forEach((word, idx) => {
+            word.addEventListener('mouseenter', () => {
+                currentIndex = idx;
+                moveFocusFrame(currentIndex);
+            });
+        });
+
+        window.addEventListener('load', () => moveFocusFrame(0));
+        window.addEventListener('resize', () => moveFocusFrame(currentIndex));
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % words.length;
+            moveFocusFrame(currentIndex);
+        }, 2600);
+
+        /* --- 3. EFFET SPOTLIGHT AU SURVOL DES CARTES PROJETS --- */
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--x', (e.clientX - rect.left) + 'px');
+                card.style.setProperty('--y', (e.clientY - rect.top) + 'px');
+            });
+        });
+
+        /* --- 4. CONTENU DÉTAILLÉ DES PROJETS AU CLIC --- */
+        const projectsData = {
+            vlan: `
+                <div class="detail-hero">
+                    <div class="detail-kicker">PROJET 01 • RESSOURCE R1.03 — RÉSEAUX LOCAUX</div>
+                    <h1 class="detail-title">Segmentation VLAN, lien Trunk 802.1Q et sécurisation VTY sur baie Cisco</h1>
+                    <div class="detail-badges">
+                        <span>Switchs Cisco Gigabit</span>
+                        <span>VLAN & 802.1Q</span>
+                        <span>ACL Standard</span>
+                        <span>Linux & Windows</span>
+                        <span>Travail en binôme</span>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Présentation du projet</h3>
+                    <p>
+                        Réalisé en binôme directement sur <strong>matériel physique dans la baie de TP</strong> (deux commutateurs Cisco 28 ports Gigabit et 6 postes clients sous Linux et Windows), ce projet avait pour but de segmenter un réseau local en 4 VLANs distincts afin d'isoler les flux par catégories d'utilisateurs et de verrouiller l'accès d'administration des switchs.
+                    </p>
+                    <table class="detail-table">
+                        <thead>
+                            <tr><th>VLAN</th><th>Nom</th><th>Sous-réseau</th><th>Interfaces</th><th>Postes</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>VLAN 10</strong></td><td>personnels</td><td>172.17.10.0/24</td><td>Gi1/0/11 – 17</td><td>PC1 & PC4 (Windows)</td></tr>
+                            <tr><td><strong>VLAN 20</strong></td><td>etudiants</td><td>172.17.20.0/24</td><td>Gi1/0/18 – 24</td><td>PC2 & PC5 (Linux)</td></tr>
+                            <tr><td><strong>VLAN 30</strong></td><td>invites</td><td>172.17.30.0/24</td><td>Gi1/0/6 – 10</td><td>PC3 & PC6 (Linux)</td></tr>
+                            <tr><td><strong>VLAN 99</strong></td><td>gestion (natif)</td><td>172.17.99.0/24</td><td>Gi1/0/2 – 5</td><td>Administration (.23 / .30)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Ce que j'ai mis en place techniquement</h3>
+                    <p>
+                        Après avoir vérifié que les commutateurs étaient vierges et désactivé tous les ports inutilisés par sécurité (<code>shutdown</code>), j'ai configuré les VLANs, le lien multi-VLAN <strong>IEEE 802.1Q</strong> entre SW1 et SW2 (avec le VLAN 99 comme VLAN natif), puis restreint l'accès Telnet grâce à une <strong>ACL standard</strong> :
+                    </p>
+                    <div class="code-block">SW1(config)# interface gi1/0/1
+SW1(config-if)# switchport mode trunk
+SW1(config-if)# switchport trunk allowed vlan 10,20,30,99
+SW1(config-if)# switchport trunk native vlan 99
+
+SW1(config)# access-list 1 permit 172.17.99.0 0.0.0.255
+SW1(config)# line vty 0 15
+SW1(config-line)# access-class 1 in</div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Là où j'ai galéré (et comment j'ai résolu)</h3>
+                    <div class="galere-grid">
+                        <div class="galere-card">
+                            <strong>1. Les commandes du sujet ne passaient pas sur les switchs</strong>
+                            Le sujet indiquait des ports FastEthernet (<code>fa0/1-24</code>), mais nos vrais switchs avaient 28 ports Gigabit (<code>gi1/0/1-28</code>). J'ai diagnostiqué les interfaces avec <code>show ip interface brief</code> et transposé toute la configuration.
+                        </div>
+                        <div class="galere-card">
+                            <strong>2. Erreur d'adressage IP sous Linux</strong>
+                            En configurant les cartes réseau en ligne de commande, l'oubli du mot-clé <code>dev</code> dans <code>ip addr add</code> renvoyait une erreur. J'ai corrigé avec <code>sudo ip addr add 172.17.30.23/24 dev eno1</code> et contrôlé avec <code>ip a</code>.
+                        </div>
+                        <div class="galere-card">
+                            <strong>3. Comprendre pourquoi un ping échoue après changement de VLAN</strong>
+                            En basculant PC1 dans le VLAN 20 sans changer son IP (<code>172.17.10.21</code>), le ping vers PC2 (<code>172.17.20.22</code>) restait bloqué : il a fallu réaligner le niveau 2 (VLAN) et le niveau 3 (sous-réseau IP).
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Ce que ce projet m'a apporté</h3>
+                    <div class="appris-grid">
+                        <div class="appris-card">
+                            <strong>Manipuler du vrai matériel en baie</strong>
+                            Câbler physiquement la baie, gérer les ports console et adapter les commandes à la réalité du matériel plutôt que de suivre aveuglément un énoncé.
+                        </div>
+                        <div class="appris-card">
+                            <strong>Distinguer Niveau 2 et Niveau 3</strong>
+                            Comprendre concrètement comment les VLANs isolent les domaines de diffusion et comment l'étiquetage 802.1Q permet de faire transiter plusieurs réseaux sur un seul câble Trunk.
+                        </div>
+                        <div class="appris-card">
+                            <strong>Réflexe de sécurité réseau</strong>
+                            Ne jamais laisser le VLAN 1 par défaut comme VLAN natif ou d'administration, et toujours filtrer les accès distants (VTY) par ACL.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Captures d'écran & preuves de réalisation</h3>
+                    <p style="font-size:0.88rem; color:var(--muted);">Clique sur une capture pour l'agrandir en plein écran.</p>
+                    <div class="screenshots-stack">
+                        <figure class="shot-card" onclick="openLightbox(this)">
+                            <img src="images/baie-brassage.jpg" alt="Installation physique dans la baie">
+                            <figcaption>Installation physique et brassage des câbles RJ45 sur les deux commutateurs Cisco de la baie.</figcaption>
+                        </figure>
+                        <figure class="shot-card" onclick="openLightbox(this)">
+                            <img src="images/show-trunk.png" alt="Vérification show interfaces trunk">
+                            <figcaption>Vérification du lien multi-VLAN avec <code>show interfaces trunk</code> : Gi1/0/1 actif en 802.1Q avec VLAN natif 99.</figcaption>
+                        </figure>
+                        <figure class="shot-card" onclick="openLightbox(this)">
+                            <img src="images/test-acl.png" alt="Validation connectivité VLAN 99">
+                            <figcaption>Test de connectivité inter-switch sur le VLAN de gestion 99 (<code>ping 172.17.99.12</code> réussi à 100 %).</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            `,
+            apache: `
+                <div class="detail-hero">
+                    <div class="detail-kicker">PROJET 02 • SYSTÈMES & WEB</div>
+                    <h1 class="detail-title">Déploiement d'un serveur Web Apache2 sous Linux Debian</h1>
+                    <div class="detail-badges">
+                        <span>Linux Debian</span><span>Apache2</span><span>HTML5 / CSS3</span><span>VirtualBox</span>
+                    </div>
+                </div>
+                <div class="detail-section">
+                    <h3>Présentation du projet</h3>
+                    <p>Installation et configuration d'un serveur HTTP Apache2 sur une machine virtuelle Linux Debian, puis mise en ligne d'un site web multi-pages codé en HTML/CSS.</p>
+                </div>
+                <div class="detail-section">
+                    <h3>Ce que ça m'a apporté</h3>
+                    <div class="appris-grid">
+                        <div class="appris-card">
+                            <strong>Administration Linux en CLI</strong>
+                            Gestion des droits sous <code>/var/www/html</code>, redémarrage des services via <code>systemctl</code> et vérification des ports en écoute.
+                        </div>
+                        <div class="appris-card">
+                            <strong>Architecture Client-Serveur</strong>
+                            Compréhension concrète des requêtes HTTP, de l'adressage réseau d'une VM et du déploiement d'un site statique.
+                        </div>
+                    </div>
+                </div>
+            `,
+            portfolio: `
+                <div class="detail-hero">
+                    <div class="detail-kicker">PROJET 03 • DÉVELOPPEMENT WEB</div>
+                    <h1 class="detail-title">Conception et hébergement de mon Portfolio sur GitHub Pages</h1>
+                    <div class="detail-badges">
+                        <span>HTML5 / CSS3</span><span>JavaScript Canvas</span><span>GitHub Pages</span>
+                    </div>
+                </div>
+                <div class="detail-section">
+                    <h3>Présentation du projet</h3>
+                    <p>Création de ce portfolio personnel en thème sombre avec animations sur Canvas, grille de projets interactive et hébergement continu via GitHub Pages.</p>
+                </div>
+                <div class="detail-section">
+                    <h3>Ce que ça m'a apporté</h3>
+                    <div class="appris-grid">
+                        <div class="appris-card">
+                            <strong>Déploiement web via GitHub</strong>
+                            Gestion d'un dépôt public, organisation des ressources statiques (HTML, images) et publication automatique avec GitHub Pages.
+                        </div>
+                        <div class="appris-card">
+                            <strong>Interface interactive sans dépendance</strong>
+                            Structuration d'une navigation fluide (grille de projets vers vue détaillée) et gestion des animations en JavaScript natif.
+                        </div>
+                    </div>
+                </div>
+            `
+        };
+
+        function openProject(id) {
+            document.getElementById('detail-content').innerHTML = projectsData[id];
+            document.getElementById('main-portfolio').classList.add('hidden');
+            document.getElementById('project-detail-view').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function closeProject() {
+            document.getElementById('project-detail-view').classList.remove('active');
+            document.getElementById('main-portfolio').classList.remove('hidden');
+        }
+
         function openLightbox(fig) {
             const img = fig.querySelector('img');
             const caption = fig.querySelector('figcaption').innerText;
@@ -623,13 +1327,17 @@ SW1(config-line)# access-class 1 in</pre>
             document.getElementById('lightbox-caption').textContent = caption;
             document.getElementById('lightbox').classList.add('active');
         }
+
         function closeLightbox() {
             document.getElementById('lightbox').classList.remove('active');
         }
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') closeLightbox();
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+                closeProject();
+            }
         });
     </script>
-
 </body>
 </html>
