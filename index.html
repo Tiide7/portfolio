@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ylane Kamardine — Portfolio Réseaux & Télécoms</title>
+    <title>Ylane Kamardine — Portfolio BUT Réseaux & Télécoms</title>
     <style>
         :root {
             --bg: #0d1117;
@@ -15,6 +15,8 @@
             --accent: #10b981;
             --accent-soft: rgba(16, 185, 129, 0.12);
             --amber: #f59e0b;
+            --amber-soft: rgba(245, 158, 11, 0.12);
+            --red: #f85149;
         }
 
         * { box-sizing: border-box; }
@@ -23,7 +25,7 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: var(--bg);
             color: var(--text);
-            max-width: 920px;
+            max-width: 960px;
             margin: 0 auto;
             padding: 40px 20px 80px;
             line-height: 1.65;
@@ -100,7 +102,7 @@
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             font-size: 0.85rem;
             color: var(--muted);
         }
@@ -113,36 +115,80 @@
             padding: 3px 10px;
             border-radius: 6px;
             font-size: 0.82rem;
+            display: inline-block;
+            margin: 3px 4px 3px 0;
         }
 
         .badge-amber {
-            background: rgba(245, 158, 11, 0.12);
+            background: var(--amber-soft);
             color: var(--amber);
             border-color: rgba(245, 158, 11, 0.3);
         }
 
         h2.tp-title {
-            margin: 10px 0 8px;
+            margin: 8px 0 12px;
             font-size: 1.5rem;
             color: #ffffff;
         }
 
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin: 18px 0 26px;
+        }
+
+        .kpi-box {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+
+        .kpi-value {
+            font-family: monospace;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+        }
+
+        .kpi-label {
+            font-size: 0.84rem;
+            color: var(--muted);
+        }
+
         h3 {
             color: #ffffff;
-            font-size: 1.12rem;
-            margin-top: 28px;
-            margin-bottom: 10px;
+            font-size: 1.14rem;
+            margin-top: 32px;
+            margin-bottom: 12px;
             border-left: 3px solid var(--accent);
             padding-left: 12px;
         }
 
+        h4 {
+            color: #e6edf3;
+            font-size: 1rem;
+            margin: 18px 0 8px;
+        }
+
         p { margin: 0 0 14px; color: #d0d7de; }
+
+        code {
+            font-family: "Consolas", "Courier New", monospace;
+            background: rgba(110, 118, 129, 0.2);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.88em;
+            color: #a5d6ff;
+        }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            margin: 16px 0 22px;
-            font-size: 0.92rem;
+            margin: 14px 0 22px;
+            font-size: 0.9rem;
         }
 
         th, td {
@@ -157,6 +203,18 @@
             font-weight: 600;
         }
 
+        .status-ok {
+            color: var(--accent);
+            font-weight: 600;
+            font-family: monospace;
+        }
+
+        .status-ko {
+            color: var(--red);
+            font-weight: 600;
+            font-family: monospace;
+        }
+
         pre {
             background: #090c10;
             border: 1px solid var(--border);
@@ -164,53 +222,78 @@
             padding: 14px 16px;
             overflow-x: auto;
             font-family: "Consolas", "Courier New", monospace;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             color: #a5d6ff;
-            margin: 12px 0 18px;
+            margin: 10px 0 18px;
+            line-height: 1.5;
+        }
+
+        .trouble-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
+            margin: 14px 0 22px;
         }
 
         .note-box {
-            background: rgba(245, 158, 11, 0.08);
+            background: rgba(245, 158, 11, 0.07);
+            border: 1px solid rgba(245, 158, 11, 0.25);
             border-left: 3px solid var(--amber);
-            padding: 12px 16px;
-            border-radius: 0 8px 8px 0;
-            margin: 16px 0;
-            font-size: 0.94rem;
+            padding: 14px 16px;
+            border-radius: 8px;
+            font-size: 0.92rem;
+        }
+
+        .note-box strong {
+            color: var(--amber);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .gallery-hint {
+            font-size: 0.86rem;
+            color: var(--muted);
+            margin-bottom: 12px;
         }
 
         .gallery {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 16px;
-            margin-top: 16px;
+            grid-template-columns: 1fr;
+            gap: 22px;
+            margin-top: 12px;
         }
 
         figure {
             margin: 0;
             background: var(--surface-alt);
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: 10px;
             overflow: hidden;
+            cursor: zoom-in;
+            transition: border-color 0.2s;
+        }
+
+        figure:hover {
+            border-color: var(--accent);
         }
 
         figure img {
             width: 100%;
-            height: 190px;
-            object-fit: contain;
+            height: auto;
             display: block;
             background: #090c10;
         }
 
         figcaption {
-            padding: 10px 12px;
-            font-size: 0.85rem;
-            color: var(--muted);
+            padding: 12px 16px;
+            font-size: 0.9rem;
+            color: #c9d1d9;
             border-top: 1px solid var(--border);
         }
 
         .retenu-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 14px;
             margin-top: 14px;
         }
@@ -226,6 +309,53 @@
             display: block;
             color: var(--accent);
             margin-bottom: 6px;
+        }
+
+        .comp-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .comp-pill {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            color: #e6edf3;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 24px;
+            cursor: zoom-out;
+        }
+
+        .lightbox.active { display: flex; }
+
+        .lightbox img {
+            max-width: 94vw;
+            max-height: 82vh;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #090c10;
+        }
+
+        .lightbox-caption {
+            color: #e6edf3;
+            margin-top: 12px;
+            font-size: 0.95rem;
+            text-align: center;
+            max-width: 780px;
         }
 
         footer {
@@ -251,6 +381,7 @@
         </div>
         <nav>
             <a href="#projets">Travaux Pratiques</a>
+            <a href="#competences">Compétences</a>
             <a href="#contact">Contact</a>
         </nav>
     </header>
@@ -261,22 +392,42 @@
         <article class="tp-card">
             <div class="tp-header">
                 <div class="tp-meta">
-                    <span>Module R1.03 — Réseaux locaux et équipements actifs</span>
+                    <span>Ressource R1.03 — Réseaux locaux et équipements actifs</span>
                     <span>•</span>
-                    <span>Réalisé en binôme sur matériel réel</span>
+                    <span>Réalisé en binôme sur baie physique</span>
                 </div>
-                <h2 class="tp-title">TP n°2 : Configuration de VLAN, lien Trunk 802.1Q et sécurisation VTY</h2>
+                <h2 class="tp-title">TP n°2 : Segmentation VLAN, lien Trunk 802.1Q et sécurisation VTY par ACL</h2>
                 <div>
-                    <span class="badge">Switchs Cisco Catalyst</span>
-                    <span class="badge">VLAN & 802.1Q</span>
+                    <span class="badge">Switchs Cisco Gigabit</span>
+                    <span class="badge">VLAN & Trunk 802.1Q</span>
+                    <span class="badge">SVI & Telnet</span>
                     <span class="badge">ACL Standard</span>
                     <span class="badge badge-amber">Linux & Windows</span>
                 </div>
             </div>
 
-            <h3>1. Contexte et architecture du réseau</h3>
+            <div class="kpi-grid">
+                <div class="kpi-box">
+                    <span class="kpi-value">2 Switchs</span>
+                    <span class="kpi-label">Cisco 28 ports Gigabit en baie</span>
+                </div>
+                <div class="kpi-box">
+                    <span class="kpi-value">4 VLANs</span>
+                    <span class="kpi-label">Cloisonnement niveau 2 + gestion</span>
+                </div>
+                <div class="kpi-box">
+                    <span class="kpi-value">6 Postes</span>
+                    <span class="kpi-label">Clients mixtes Linux & Windows</span>
+                </div>
+                <div class="kpi-box">
+                    <span class="kpi-value">ACL VTY</span>
+                    <span class="kpi-label">Accès restreint au VLAN 99</span>
+                </div>
+            </div>
+
+            <h3>1. Contexte et plan d'adressage</h3>
             <p>
-                L'objectif de ce TP était de cloisonner un réseau local physique composé de <strong>deux commutateurs Cisco (SW1 et SW2)</strong> reliés entre eux et de <strong>6 postes clients</strong> (sous Linux et Windows), afin de séparer les flux par groupes d'utilisateurs et de sécuriser l'administration des équipements.
+                Ce TP consistait à déployer et sécuriser un réseau local segmenté sur <strong>matériel physique en salle de TP</strong> (deux commutateurs Cisco SW1 et SW2 reliés entre eux et six postes clients sous Linux et Windows), afin de cloisonner les flux par groupes d'utilisateurs et de protéger l'administration distante.
             </p>
 
             <table>
@@ -284,82 +435,148 @@
                     <tr>
                         <th>VLAN</th>
                         <th>Nom</th>
-                        <th>Réseau logique</th>
-                        <th>Ports affectés</th>
+                        <th>Sous-réseau IP</th>
+                        <th>SVI SW1 / SW2</th>
+                        <th>Plage de ports</th>
+                        <th>Postes raccordés</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td><strong>VLAN 10</strong></td>
-                        <td>personnels</td>
+                        <td><code>personnels</code></td>
                         <td>172.17.10.0 /24</td>
-                        <td>Gi1/0/11 à Gi1/0/17</td>
+                        <td>.11 / .12</td>
+                        <td>Gi1/0/11 – Gi1/0/17</td>
+                        <td>PC1 (.21) & PC4 (.24) — Windows</td>
                     </tr>
                     <tr>
                         <td><strong>VLAN 20</strong></td>
-                        <td>etudiants</td>
+                        <td><code>etudiants</code></td>
                         <td>172.17.20.0 /24</td>
-                        <td>Gi1/0/18 à Gi1/0/24</td>
+                        <td>.11 / .12</td>
+                        <td>Gi1/0/18 – Gi1/0/24</td>
+                        <td>PC2 (.22) & PC5 (.25) — Linux</td>
                     </tr>
                     <tr>
                         <td><strong>VLAN 30</strong></td>
-                        <td>invites</td>
+                        <td><code>invites</code></td>
                         <td>172.17.30.0 /24</td>
-                        <td>Gi1/0/6 à Gi1/0/10</td>
+                        <td>.11 / .12</td>
+                        <td>Gi1/0/6 – Gi1/0/10</td>
+                        <td>PC3 (.23) & PC6 (.26) — Linux</td>
                     </tr>
                     <tr>
                         <td><strong>VLAN 99</strong></td>
-                        <td>gestion (natif)</td>
+                        <td><code>gestion</code> (natif)</td>
                         <td>172.17.99.0 /24</td>
-                        <td>Gi1/0/2 à Gi1/0/5</td>
+                        <td>.11 / .12</td>
+                        <td>Gi1/0/2 – Gi1/0/5</td>
+                        <td>Poste d'administration (.23 / .30)</td>
                     </tr>
                 </tbody>
             </table>
 
-            <h3>2. Comment j'ai procédé (étapes et adaptation)</h3>
+            <h3>2. Démarche technique étape par étape</h3>
+
+            <h4>A. Audit initial et durcissement des ports (Port Hardening)</h4>
             <p>
-                <strong>Première étape — Remise à zéro et sécurité des ports :</strong> Après avoir vérifié avec <code>show running-config</code> et <code>show vlan brief</code> que les deux switchs étaient vierges, j'ai désactivé tous les ports par défaut avec <code>shutdown</code> avant de réactiver uniquement les interfaces utiles en mode <code>access</code>.
+                Après vérification de l'état vierge des switchs (<code>show running-config</code> et <code>show vlan brief</code>), j'ai désactivé par sécurité l'ensemble des 28 ports (<code>shutdown</code>), nommé les équipements (<code>hostname SW1</code> et <code>SW2</code>) et réactivé uniquement les interfaces utiles en mode <code>access</code>.
             </p>
 
-            <div class="note-box">
-                <strong>Difficulté rencontrée sur le matériel :</strong> Le sujet du TP indiquait des commandes pour des ports FastEthernet (<code>fa0/1-24</code>). Sur les switchs de notre baie, toutes les interfaces étaient en Gigabit Ethernet (<code>gi1/0/1</code> à <code>gi1/0/28</code>), ce qui renvoyait une erreur de syntaxe. J'ai donc adapté toutes les plages d'interfaces en <code>gi1/0/x</code>.
-            </div>
-
+            <h4>B. Création des VLANs, sauvegarde NVRAM et lien Trunk 802.1Q</h4>
             <p>
-                <strong>Création des VLANs et lien Trunk 802.1Q :</strong> J'ai créé et nommé les 4 VLANs sur SW1 et SW2, puis configuré le câble d'interconnexion <code>gi1/0/1</code> en mode <code>trunk</code> en n'autorisant que nos 4 VLANs et en basculant le VLAN natif sur le VLAN 99 (pour éviter d'utiliser le VLAN 1 par défaut) :
+                J'ai créé et nommé les 4 VLANs sur les deux commutateurs, affecté les plages d'interfaces via <code>interface range</code> et sauvegardé la configuration en mémoire non volatile (<code>copy running-config startup-config</code>). L'interconnexion <code>gi1/0/1</code> a ensuite été configurée en mode <code>trunk</code> 802.1Q avec le <strong>VLAN 99 comme VLAN natif</strong> (en remplacement du VLAN 1 par défaut) :
             </p>
 
 <pre>SW1(config)# interface gi1/0/1
 SW1(config-if)# switchport mode trunk
 SW1(config-if)# switchport trunk allowed vlan 10,20,30,99
 SW1(config-if)# switchport trunk native vlan 99
-SW1(config-if)# no shutdown</pre>
+SW1(config-if)# no shutdown
+SW1# copy running-config startup-config</pre>
 
+            <h4>C. Adressage en ligne de commande et matrice de tests L2/L3</h4>
             <p>
-                <strong>Tests d'isolation et sécurisation de l'accès Telnet par ACL :</strong> Après avoir adressé les postes sous Linux (<code>ip addr add</code>) et Windows (<code>netsh</code>), j'ai vérifié les communications par <code>ping</code>. Ensuite, après avoir activé les SVI et l'accès Telnet, on a constaté que n'importe quel PC d'un VLAN pouvait tenter de se connecter au switch. J'ai donc créé une liste de contrôle d'accès (ACL) pour restreindre l'accès aux lignes VTY au seul réseau d'administration :
+                J'ai configuré les adresses IP statiques en ligne de commande sur Windows (<code>netsh interface ip set address</code>) et Linux (<code>ip addr flush</code> puis <code>ip addr add</code>), puis validé le comportement du réseau :
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Test effectué</th>
+                        <th>Source → Destination</th>
+                        <th>Résultat</th>
+                        <th>Explication technique</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Même VLAN, 2 switchs différents</td>
+                        <td>PC2 (VLAN 20) → PC5 (VLAN 20)</td>
+                        <td><span class="status-ok">SUCCÈS (0% perte)</span></td>
+                        <td>Le lien Trunk 802.1Q transporte le trafic étiqueté du VLAN 20 entre SW1 et SW2.</td>
+                    </tr>
+                    <tr>
+                        <td>VLANs différents, même switch</td>
+                        <td>PC2 (VLAN 20) → PC1 (VLAN 10)</td>
+                        <td><span class="status-ko">BLOQUÉ</span></td>
+                        <td>Cloisonnement strict de niveau 2 : pas de communication inter-VLAN sans routeur.</td>
+                    </tr>
+                    <tr>
+                        <td>Bascule port PC1 en VLAN 20 (IP inchangée)</td>
+                        <td>PC2 (172.17.20.22) → PC1 (172.17.10.21)</td>
+                        <td><span class="status-ko">BLOQUÉ</span></td>
+                        <td>Même VLAN 20 (niveau 2 OK), mais sous-réseaux IP différents (niveau 3 bloqué).</td>
+                    </tr>
+                    <tr>
+                        <td>Réadressage IP de PC1 en 172.17.20.21/24</td>
+                        <td>PC2 (VLAN 20) → PC1 (VLAN 20)</td>
+                        <td><span class="status-ok">SUCCÈS (ARP + Ping)</span></td>
+                        <td>Même VLAN et même sous-réseau : résolution MAC par ARP et ping fonctionnels.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>D. Détection d'une faille Telnet et sécurisation par ACL</h4>
+            <p>
+                Une fois les SVI et l'accès Telnet activés, j'ai constaté que n'importe quel poste utilisateur (depuis le VLAN 10 sur PuTTY ou le VLAN 30 sous Linux) pouvait ouvrir une session Telnet sur le switch. J'ai donc appliqué une <strong>ACL standard</strong> sur les lignes <code>vty 0 15</code> pour autoriser uniquement le réseau d'administration <code>172.17.99.0/24</code> :
             </p>
 
 <pre>SW1(config)# access-list 1 permit 172.17.99.0 0.0.0.255
 SW1(config)# line vty 0 15
 SW1(config-line)# access-class 1 in</pre>
 
-            <h3>3. Captures d'écran et preuves de réalisation</h3>
+            <h3>3. Difficultés rencontrées et solutions</h3>
+            <div class="trouble-grid">
+                <div class="note-box">
+                    <strong>1. Adaptation matérielle (FastEthernet vs Gigabit)</strong>
+                    Le sujet indiquait des ports <code>fa0/1-24</code>, mais les commutateurs de notre baie utilisaient 28 ports Gigabit (<code>gi1/0/1-28</code>). J'ai contrôlé les interfaces via <code>show ip interface brief</code> et adapté toute la configuration en <code>gi1/0/x</code>.
+                </div>
+                <div class="note-box">
+                    <strong>2. Syntaxe iproute2 sous Linux (dev eno1)</strong>
+                    L'oubli du mot-clé <code>dev</code> dans <code>ip addr add</code> avait renvoyé une erreur de syntaxe. J'ai corrigé la commande avec <code>sudo ip addr add 172.17.30.23/24 dev eno1</code> et vérifié l'état de l'interface avec <code>ip a</code>.
+                </div>
+            </div>
+
+            <h3>4. Captures d'écran et preuves de réalisation</h3>
+            <p class="gallery-hint">Clique sur une image pour l'afficher en plein écran.</p>
             <div class="gallery">
-                <figure>
+                <figure onclick="openLightbox(this)">
                     <img src="images/baie-brassage.jpg" alt="Câblage des switchs Cisco dans la baie">
                     <figcaption>Installation physique et brassage des câbles RJ45 sur les deux commutateurs Cisco de la salle de TP.</figcaption>
                 </figure>
-                <figure>
+                <figure onclick="openLightbox(this)">
                     <img src="images/show-trunk.png" alt="Vérification du lien Trunk 802.1Q">
-                    <figcaption>Résultat de <code>show interfaces trunk</code> : le port Gi1/0/1 est actif en 802.1q avec le VLAN natif 99.</figcaption>
+                    <figcaption>Résultat de <code>show interfaces trunk</code> sur SW1 : le port Gi1/0/1 est actif en 802.1q avec le VLAN natif 99.</figcaption>
                 </figure>
-                <figure>
-                    <img src="images/test-acl.png" alt="Test de blocage Telnet par ACL sur PuTTY">
-                    <figcaption>Validation de l'ACL : connexion Telnet refusée depuis le VLAN 10, mais acceptée depuis le VLAN 99.</figcaption>
+                <figure onclick="openLightbox(this)">
+                    <img src="images/test-acl.png" alt="Test de connectivité ICMP inter-switch sur VLAN 99">
+                    <figcaption>Validation de la connectivité inter-switch sur le VLAN de gestion 99 : <code>ping 172.17.99.12</code> depuis SW1 réussi à 100 % (5/5).</figcaption>
                 </figure>
             </div>
 
-            <h3>4. Ce que j'ai retenu de ce TP</h3>
+            <h3>5. Ce que j'ai retenu de ce TP</h3>
             <div class="retenu-grid">
                 <div class="retenu-item">
                     <strong>Niveau 2 vs Niveau 3</strong>
@@ -367,20 +584,52 @@ SW1(config-line)# access-class 1 in</pre>
                 </div>
                 <div class="retenu-item">
                     <strong>Rôle de l'étiquetage 802.1Q</strong>
-                    Un port <code>access</code> transporte le trafic d'un seul VLAN sans étiquette, alors qu'un lien <code>trunk</code> ajoute un tag de 4 octets à chaque trame pour faire passer plusieurs VLANs sur un seul câble entre deux switchs.
+                    Un port <code>access</code> transporte le trafic d'un seul VLAN sans étiquette, alors qu'un lien <code>trunk</code> insère un tag de 4 octets (TPID <code>0x8100</code> + VLAN ID) pour faire passer plusieurs VLANs sur un seul câble entre deux switchs.
                 </div>
                 <div class="retenu-item">
                     <strong>Sécurisation d'administration</strong>
-                    Activer un mot de passe sur les lignes VTY ne suffit pas : il faut séparer le VLAN de gestion du trafic utilisateur et filtrer les adresses IP autorisées avec une ACL (et privilégier SSH en production).
+                    Activer un mot de passe sur les lignes VTY ne suffit pas : il faut isoler le VLAN de gestion du trafic utilisateur, changer le VLAN natif par défaut et filtrer les adresses IP autorisées via une ACL (et privilégier SSH en production).
+                </div>
+            </div>
+
+            <div id="competences">
+                <h3>6. Compétences techniques mobilisées</h3>
+                <div class="comp-list">
+                    <span class="comp-pill">Administration Cisco IOS (CLI)</span>
+                    <span class="comp-pill">Segmentation VLAN & Trunk 802.1Q</span>
+                    <span class="comp-pill">Durcissement de ports & ACL VTY</span>
+                    <span class="comp-pill">Brassage physique en baie</span>
+                    <span class="comp-pill">Configuration réseau Linux (iproute2) & Windows (netsh)</span>
                 </div>
             </div>
         </article>
     </main>
 
     <footer id="contact">
-        <span>Ylane Kamardine — BUT Réseaux & Télécoms</span>
+        <span>Ylane Kamardine — BUT Réseaux & Télécommunications (IUT de La Réunion)</span>
         <span>Contact : yl.kamardine@gmail.com</span>
     </footer>
+
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" alt="Capture agrandie">
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+
+    <script>
+        function openLightbox(fig) {
+            const img = fig.querySelector('img');
+            const caption = fig.querySelector('figcaption').innerText;
+            document.getElementById('lightbox-img').src = img.src;
+            document.getElementById('lightbox-caption').textContent = caption;
+            document.getElementById('lightbox').classList.add('active');
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
 
 </body>
 </html>
