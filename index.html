@@ -248,98 +248,33 @@
             font-size: clamp(2rem, 4vw, 2.8rem);
             font-weight: 800;
             letter-spacing: -1px;
-            margin-bottom: 60px;
-            color: #fff;
-        }
-
-        /* --- SECTION WHAT I DO / CE QUE JE FAIS --- */
-        .what-grid {
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 48px;
-            align-items: center;
-        }
-
-        .corner-box {
-            position: relative;
-            padding: 24px 26px;
-            margin-bottom: 26px;
-            background: rgba(255, 255, 255, 0.015);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: border-color 0.25s;
-        }
-
-        .corner-box:hover { border-color: rgba(56, 189, 248, 0.35); }
-
-        .corner-box::before, .corner-box::after {
-            content: "";
-            position: absolute;
-            width: 12px;
-            height: 12px;
-            border-color: #52525b;
-            border-style: solid;
-        }
-
-        .corner-box::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
-        .corner-box::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
-
-        .corner-box h3 {
-            font-size: 1.15rem;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            margin-bottom: 10px;
-            color: #fff;
-        }
-
-        .corner-box p {
-            color: var(--muted);
-            font-size: 0.93rem;
             margin-bottom: 16px;
+            color: #fff;
         }
 
-        .skillset-label {
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: #d1d5db;
-            margin-bottom: 10px;
-            display: block;
+        .section-sub {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.96rem;
+            max-width: 640px;
+            margin: 0 auto 52px;
         }
 
-        .pills-wrap {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .skill-pill {
-            border: 1px solid #2e3138;
-            background: #0d0e11;
-            color: #e5e7eb;
-            font-size: 0.78rem;
-            padding: 4px 12px;
-            border-radius: 999px;
-        }
-
-        .what-right h2 {
-            font-size: clamp(2.1rem, 4vw, 2.9rem);
-            font-weight: 800;
-            letter-spacing: -1px;
-            margin-bottom: 20px;
-        }
-
-        .profile-card {
+        /* --- SECTION COMPÉTENCES BUT R&T (1RE ANNÉE) --- */
+        .profile-banner {
+            max-width: 760px;
+            margin: 0 auto 44px;
             background: linear-gradient(145deg, #16181d, #0c0d10);
             border: 1px solid #2a2d35;
-            border-radius: 18px;
-            padding: 28px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+            border-radius: 16px;
+            padding: 24px 28px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
         }
 
         .terminal-bar {
             display: flex;
             gap: 7px;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
         }
 
         .terminal-bar span {
@@ -357,17 +292,106 @@
             font-family: "Consolas", "Courier New", monospace;
             font-size: 0.88rem;
             color: #d1d5db;
-            line-height: 1.75;
+            line-height: 1.7;
         }
 
         .profile-terminal .cmd { color: var(--accent); }
         .profile-terminal .val { color: var(--accent-emerald); }
 
+        .competences-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .corner-box {
+            position: relative;
+            padding: 26px 24px;
+            background: rgba(255, 255, 255, 0.015);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.25s, transform 0.25s;
+        }
+
+        .corner-box:hover {
+            border-color: rgba(56, 189, 248, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .corner-box::before, .corner-box::after {
+            content: "";
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-color: #52525b;
+            border-style: solid;
+        }
+
+        .corner-box::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+        .corner-box::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+        .comp-level {
+            font-family: monospace;
+            font-size: 0.75rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .corner-box h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            color: #fff;
+        }
+
+        .comp-subtitle {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--accent-emerald);
+            margin-bottom: 14px;
+        }
+
+        .corner-box p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 18px;
+        }
+
+        .skillset-label {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: #d1d5db;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .pills-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .skill-pill {
+            border: 1px solid #2e3138;
+            background: #0d0e11;
+            color: #e5e7eb;
+            font-size: 0.76rem;
+            padding: 4px 11px;
+            border-radius: 999px;
+        }
+
         /* --- TIMELINE MON PARCOURS --- */
         .timeline {
             position: relative;
             max-width: 860px;
-            margin: 0 auto;
+            margin: 48px auto 0;
             padding: 10px 0;
         }
 
@@ -433,52 +457,53 @@
             line-height: 1.6;
         }
 
-        /* --- GRILLE PROJETS (BENTO + SPOTLIGHT) --- */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            border-top: 1px solid var(--border);
-            border-left: 1px solid var(--border);
+        /* --- CARTE PROJET UNIQUE CENTRÉE --- */
+        .projects-single-wrap {
+            max-width: 660px;
+            margin: 48px auto 0;
         }
 
         .project-card {
             position: relative;
-            background: var(--bg);
-            border-right: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-            padding: 26px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            min-height: 350px;
             cursor: pointer;
             overflow: hidden;
-            transition: background 0.25s;
+            transition: background 0.25s, border-color 0.25s, transform 0.25s;
         }
 
         .project-card::before {
             content: "";
             position: absolute;
             inset: 0;
-            background: radial-gradient(350px circle at var(--x, 50%) var(--y, 50%), rgba(56, 189, 248, 0.13), transparent 70%);
+            background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(56, 189, 248, 0.14), transparent 70%);
             opacity: 0;
             transition: opacity 0.3s;
             pointer-events: none;
         }
 
         .project-card:hover::before { opacity: 1; }
-        .project-card:hover { background: var(--surface); }
+        .project-card:hover {
+            background: var(--surface-hover);
+            border-color: rgba(56, 189, 248, 0.45);
+            transform: translateY(-3px);
+        }
 
         .card-top {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
             gap: 12px;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
         }
 
         .proj-num {
-            font-size: 2.3rem;
+            font-size: 2.6rem;
             font-weight: 800;
             line-height: 1;
             color: #ffffff;
@@ -488,38 +513,38 @@
         .proj-meta-right { text-align: right; }
 
         .proj-name {
-            font-size: 0.98rem;
+            font-size: 1.15rem;
             font-weight: 700;
             color: #fff;
         }
 
         .proj-role {
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             color: var(--muted);
-            margin-bottom: 6px;
+            margin-bottom: 8px;
         }
 
         .proj-tags {
             display: flex;
             justify-content: flex-end;
             flex-wrap: wrap;
-            gap: 5px;
+            gap: 6px;
         }
 
         .proj-tags span {
             font-family: monospace;
-            font-size: 0.72rem;
+            font-size: 0.75rem;
             background: #16181d;
             border: 1px solid #2a2d35;
             color: var(--accent);
-            padding: 2px 7px;
+            padding: 3px 9px;
             border-radius: 5px;
         }
 
         .proj-thumb {
             width: 100%;
-            height: 175px;
-            border-radius: 10px;
+            height: 260px;
+            border-radius: 12px;
             overflow: hidden;
             border: 1px solid var(--border);
             background: #111317;
@@ -533,24 +558,11 @@
             transition: transform 0.35s ease;
         }
 
-        .project-card:hover .proj-thumb img { transform: scale(1.04); }
-
-        .proj-thumb-placeholder {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: var(--muted);
-            font-family: monospace;
-            font-size: 0.85rem;
-            background: linear-gradient(135deg, #111317, #181b20);
-        }
+        .project-card:hover .proj-thumb img { transform: scale(1.03); }
 
         .open-hint {
-            margin-top: 12px;
-            font-size: 0.82rem;
+            margin-top: 16px;
+            font-size: 0.88rem;
             color: var(--accent);
             font-weight: 600;
             display: flex;
@@ -751,25 +763,24 @@
             padding: 48px 24px;
         }
 
-        .contact-box p {
-            color: var(--muted);
-            max-width: 520px;
-            margin: 0 auto 24px;
-        }
-
-        .cta-btn {
+        .email-link {
             display: inline-block;
-            background: #fff;
-            color: #080808;
+            margin-top: 10px;
+            font-family: "Consolas", "Courier New", monospace;
+            font-size: clamp(1.1rem, 2.5vw, 1.45rem);
             font-weight: 700;
-            padding: 12px 26px;
-            border-radius: 10px;
+            color: var(--accent);
             text-decoration: none;
-            transition: transform 0.2s, background 0.2s;
+            padding: 12px 24px;
+            border-radius: 10px;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            background: rgba(56, 189, 248, 0.08);
+            transition: all 0.2s;
         }
 
-        .cta-btn:hover {
+        .email-link:hover {
             background: var(--accent);
+            color: #080808;
             transform: translateY(-2px);
         }
 
@@ -792,8 +803,7 @@
         .lightbox-caption { color: #fff; margin-top: 12px; text-align: center; max-width: 780px; }
 
         @media (max-width: 850px) {
-            .what-grid { grid-template-columns: 1fr; }
-            .projects-grid { grid-template-columns: 1fr; }
+            .competences-grid { grid-template-columns: 1fr; }
             .timeline::before { left: 16px; }
             .tl-item { grid-template-columns: 1fr; padding-left: 40px; gap: 8px; }
             .tl-dot { left: 16px; }
@@ -818,14 +828,11 @@
     </header>
 
     <!-- DOCK FLOTTANT BAS DROITE -->
-    <aside class="social-dock" aria-label="Réseaux et contact">
+    <aside class="social-dock" aria-label="Liens rapides">
         <a href="https://github.com/Tiide7" target="_blank" title="GitHub">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
         </a>
-        <a href="#contact" onclick="closeProject()" title="LinkedIn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-        </a>
-        <a href="mailto:ton.email@exemple.com" title="Email">
+        <a href="mailto:yl.kamardine@gmail.com" title="yl.kamardine@gmail.com">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
         </a>
     </aside>
@@ -841,9 +848,9 @@
             <div class="hero-content">
                 <h1 class="hero-name">Ylane Kamardine</h1>
                 <div class="true-focus" id="true-focus">
-                    <span class="focus-word active">Réseaux</span>
-                    <span class="focus-word">Télécoms</span>
-                    <span class="focus-word">Cybersécurité</span>
+                    <span class="focus-word active">Administrer</span>
+                    <span class="focus-word">Connecter</span>
+                    <span class="focus-word">Programmer</span>
                     <div class="focus-frame" id="focus-frame">
                         <span class="tl"></span><span class="tr"></span>
                         <span class="bl"></span><span class="br"></span>
@@ -864,58 +871,88 @@
             </a>
         </section>
 
-        <!-- 2. CE QUE JE FAIS / COMPÉTENCES -->
+        <!-- 2. COMPÉTENCES OFFICIELLES BUT R&T (1RE ANNÉE) -->
         <section id="competences">
-            <div class="what-grid">
-                <div>
-                    <div class="corner-box">
-                        <h3>Réseaux & Infrastructures</h3>
+            <h2 class="section-heading">Mes Compétences</h2>
+            <p class="section-sub">
+                Les trois compétences du référentiel national de 1re année du BUT Réseaux & Télécommunications (Niveau 1).
+            </p>
+
+            <div class="profile-banner">
+                <div class="terminal-bar">
+                    <span></span><span></span><span></span>
+                </div>
+                <div class="profile-terminal">
+                    <div><span class="cmd">ylane@iut-rt:~$</span> whoami</div>
+                    <div class="val">Ylane Kamardine — Étudiant en 1re année de BUT Réseaux & Télécommunications</div>
+                    <div><span class="cmd">ylane@iut-rt:~$</span> pwd</div>
+                    <div>/iut-la-reunion/campus-saint-pierre</div>
+                </div>
+            </div>
+
+            <div class="competences-grid">
+                <!-- COMPÉTENCE 1 : ADMINISTRER -->
+                <div class="corner-box">
+                    <div>
+                        <span class="comp-level">Compétence 01 • Niveau 1</span>
+                        <h3>Administrer</h3>
+                        <div class="comp-subtitle">Administrer les réseaux et l'Internet</div>
                         <p>
-                            Configuration d'équipements actifs sur baie physique, segmentation VLAN, agrégation 802.1Q, routage et sécurisation des accès d'administration par listes de contrôle d'accès (ACL).
+                            Assister l'administrateur du réseau : configurer les fonctions de base d'un réseau local (VLAN, adressage IP), administrer les systèmes d'exploitation Linux/Windows et diagnostiquer les dysfonctionnements.
                         </p>
-                        <span class="skillset-label">Compétences & Outils</span>
+                    </div>
+                    <div>
+                        <span class="skillset-label">Notions & Outils</span>
                         <div class="pills-wrap">
                             <span class="skill-pill">Cisco IOS</span>
                             <span class="skill-pill">VLAN / 802.1Q</span>
-                            <span class="skill-pill">ACL & VTY</span>
+                            <span class="skill-pill">ACL & Sécurité</span>
+                            <span class="skill-pill">Linux / Windows</span>
                             <span class="skill-pill">Wireshark</span>
-                            <span class="skill-pill">Packet Tracer</span>
-                            <span class="skill-pill">iproute2 / netsh</span>
-                        </div>
-                    </div>
-
-                    <div class="corner-box">
-                        <h3>Systèmes & Développement</h3>
-                        <p>
-                            Administration de serveurs sous Linux Debian, déploiement de services web Apache2, automatisation en ligne de commande et programmation applicative.
-                        </p>
-                        <span class="skillset-label">Compétences & Outils</span>
-                        <div class="pills-wrap">
-                            <span class="skill-pill">Linux Debian / Kali</span>
-                            <span class="skill-pill">Apache2</span>
-                            <span class="skill-pill">Python</span>
-                            <span class="skill-pill">Langage C</span>
-                            <span class="skill-pill">HTML / CSS</span>
-                            <span class="skill-pill">Git / GitHub</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="what-right">
-                    <h2>Ce que je fais</h2>
-                    <div class="profile-card">
-                        <div class="terminal-bar">
-                            <span></span><span></span><span></span>
+                <!-- COMPÉTENCE 2 : CONNECTER -->
+                <div class="corner-box">
+                    <div>
+                        <span class="comp-level">Compétence 02 • Niveau 1</span>
+                        <h3>Connecter</h3>
+                        <div class="comp-subtitle">Connecter les entreprises et les usagers</div>
+                        <p>
+                            Découvrir les transmissions et la ToIP : déployer et brasser des supports de transmission (cuivre, fibre optique), mesurer et analyser les signaux et assurer la communication technique.
+                        </p>
+                    </div>
+                    <div>
+                        <span class="skillset-label">Notions & Outils</span>
+                        <div class="pills-wrap">
+                            <span class="skill-pill">Brassage RJ45</span>
+                            <span class="skill-pill">Cuivre & Fibre</span>
+                            <span class="skill-pill">Analyse de signaux</span>
+                            <span class="skill-pill">ToIP</span>
+                            <span class="skill-pill">Supports physiques</span>
                         </div>
-                        <div class="profile-terminal">
-                            <div><span class="cmd">ylane@iut-rt:~$</span> whoami</div>
-                            <div class="val">Étudiant en 1re année de BUT Réseaux & Télécoms</div>
-                            <br>
-                            <div><span class="cmd">ylane@iut-rt:~$</span> cat localisation.txt</div>
-                            <div>IUT de La Réunion — Campus de Saint-Pierre</div>
-                            <br>
-                            <div><span class="cmd">ylane@iut-rt:~$</span> cat objectif.txt</div>
-                            <div>Spécialisation Réseaux Opérateurs & Multimédia (ROM), manipulation d'infrastructures physiques et administration système.</div>
+                    </div>
+                </div>
+
+                <!-- COMPÉTENCE 3 : PROGRAMMER -->
+                <div class="corner-box">
+                    <div>
+                        <span class="comp-level">Compétence 03 • Niveau 1</span>
+                        <h3>Programmer</h3>
+                        <div class="comp-subtitle">Créer des outils et applications pour les R&T</div>
+                        <p>
+                            S'intégrer dans un service informatique : traduire un algorithme en programme, lire, corriger et exécuter du code, maîtriser l'architecture d'un site Web et collaborer avec des outils numériques.
+                        </p>
+                    </div>
+                    <div>
+                        <span class="skillset-label">Notions & Outils</span>
+                        <div class="pills-wrap">
+                            <span class="skill-pill">Python</span>
+                            <span class="skill-pill">Langage C</span>
+                            <span class="skill-pill">HTML / CSS</span>
+                            <span class="skill-pill">JavaScript</span>
+                            <span class="skill-pill">Git / GitHub</span>
                         </div>
                     </div>
                 </div>
@@ -964,22 +1001,21 @@
             </div>
         </section>
 
-        <!-- 4. MES PROJETS (GRILLE BENTO CLIQUABLE) -->
+        <!-- 4. MES PROJETS (PROJET 01 UNIQUEMENT) -->
         <section id="projets">
             <h2 class="section-heading">Mes Projets</h2>
-            <div class="projects-grid">
-
-                <!-- PROJET 01 (COMPLET & CLIQUABLE) -->
+            <div class="projects-single-wrap">
                 <article class="project-card" onclick="openProject('vlan')">
                     <div class="card-top">
                         <span class="proj-num">01</span>
                         <div class="proj-meta-right">
                             <div class="proj-name">Architecture VLAN & ACL</div>
-                            <div class="proj-role">TP Réseaux sur baie Cisco</div>
+                            <div class="proj-role">TP R1.03 — Réseaux locaux sur baie Cisco</div>
                             <div class="proj-tags">
                                 <span>Cisco IOS</span>
                                 <span>802.1Q</span>
                                 <span>ACL</span>
+                                <span>Linux / Windows</span>
                             </div>
                         </div>
                     </div>
@@ -987,81 +1023,25 @@
                         <img src="images/baie-brassage.jpg" alt="Baie de brassage Cisco">
                     </div>
                     <div class="open-hint">
-                        <span>Cliquer pour voir le projet complet</span>
+                        <span>Cliquer pour ouvrir le projet, les captures et mon retour d'expérience</span>
                         <span>→</span>
                     </div>
                 </article>
-
-                <!-- PROJET 02 (APERÇU) -->
-                <article class="project-card" onclick="openProject('apache')">
-                    <div class="card-top">
-                        <span class="proj-num">02</span>
-                        <div class="proj-meta-right">
-                            <div class="proj-name">Serveur Web Apache2</div>
-                            <div class="proj-role">Administration Linux & Web</div>
-                            <div class="proj-tags">
-                                <span>Debian</span>
-                                <span>Apache2</span>
-                                <span>HTML/CSS</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="proj-thumb">
-                        <div class="proj-thumb-placeholder">
-                            <span>/var/www/html</span>
-                            <small style="margin-top:6px; color:#38bdf8;">Cliquer pour aperçu →</small>
-                        </div>
-                    </div>
-                    <div class="open-hint">
-                        <span>Voir la fiche projet</span>
-                        <span>→</span>
-                    </div>
-                </article>
-
-                <!-- PROJET 03 (APERÇU) -->
-                <article class="project-card" onclick="openProject('portfolio')">
-                    <div class="card-top">
-                        <span class="proj-num">03</span>
-                        <div class="proj-meta-right">
-                            <div class="proj-name">Portfolio Web & GitHub</div>
-                            <div class="proj-role">Développement & Hébergement</div>
-                            <div class="proj-tags">
-                                <span>HTML/CSS</span>
-                                <span>JS Canvas</span>
-                                <span>GitHub Pages</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="proj-thumb">
-                        <div class="proj-thumb-placeholder">
-                            <span>tiide7.github.io/portfolio</span>
-                            <small style="margin-top:6px; color:#10b981;">En ligne →</small>
-                        </div>
-                    </div>
-                    <div class="open-hint">
-                        <span>Voir la fiche projet</span>
-                        <span>→</span>
-                    </div>
-                </article>
-
             </div>
         </section>
 
         <!-- 5. CONTACT -->
         <section id="contact">
             <div class="contact-box">
-                <h2 class="section-heading" style="margin-bottom: 16px;">Me Contacter</h2>
-                <p>
-                    Disponible pour échanger autour des réseaux, des télécommunications ou d'une future opportunité de stage ou d'alternance.
-                </p>
-                <a href="mailto:ton.email@exemple.com" class="cta-btn">Envoyer un e-mail</a>
+                <h2 class="section-heading" style="margin-bottom: 18px;">Me Contacter</h2>
+                <a href="mailto:yl.kamardine@gmail.com" class="email-link">yl.kamardine@gmail.com</a>
             </div>
         </section>
 
     </div>
 
     <!-- ========================================================= -->
-    <!-- VUE DÉTAILLÉE D'UN PROJET (S'OUVRE AU CLIC SUR UNE CARTE) -->
+    <!-- VUE DÉTAILLÉE D'UN PROJET (S'OUVRE AU CLIC SUR LA CARTE)  -->
     <!-- ========================================================= -->
     <div id="project-detail-view">
         <button class="back-btn" onclick="closeProject()">← Retour aux projets</button>
@@ -1110,7 +1090,7 @@
         }
         drawWaves();
 
-        /* --- 2. EFFET TRUEFOCUS (CADRE SUR LES MOTS CLÉS) --- */
+        /* --- 2. EFFET TRUEFOCUS (CADRE SUR LES 3 COMPÉTENCES) --- */
         const words = document.querySelectorAll('.focus-word');
         const frame = document.getElementById('focus-frame');
         const focusContainer = document.getElementById('true-focus');
@@ -1142,7 +1122,7 @@
             moveFocusFrame(currentIndex);
         }, 2600);
 
-        /* --- 3. EFFET SPOTLIGHT AU SURVOL DES CARTES PROJETS --- */
+        /* --- 3. EFFET SPOTLIGHT AU SURVOL DE LA CARTE PROJET --- */
         document.querySelectorAll('.project-card').forEach(card => {
             card.addEventListener('mousemove', e => {
                 const rect = card.getBoundingClientRect();
@@ -1151,11 +1131,11 @@
             });
         });
 
-        /* --- 4. CONTENU DÉTAILLÉ DES PROJETS AU CLIC --- */
+        /* --- 4. CONTENU DÉTAILLÉ DU PROJET 01 --- */
         const projectsData = {
             vlan: `
                 <div class="detail-hero">
-                    <div class="detail-kicker">PROJET 01 • RESSOURCE R1.03 — RÉSEAUX LOCAUX</div>
+                    <div class="detail-kicker">PROJET 01 • RESSOURCE R1.03 — RÉSEAUX LOCAUX (COMPÉTENCES ADMINISTRER & CONNECTER)</div>
                     <h1 class="detail-title">Segmentation VLAN, lien Trunk 802.1Q et sécurisation VTY sur baie Cisco</h1>
                     <div class="detail-badges">
                         <span>Switchs Cisco Gigabit</span>
@@ -1251,58 +1231,6 @@ SW1(config-line)# access-class 1 in</div>
                             <img src="images/test-acl.png" alt="Validation connectivité VLAN 99">
                             <figcaption>Test de connectivité inter-switch sur le VLAN de gestion 99 (<code>ping 172.17.99.12</code> réussi à 100 %).</figcaption>
                         </figure>
-                    </div>
-                </div>
-            `,
-            apache: `
-                <div class="detail-hero">
-                    <div class="detail-kicker">PROJET 02 • SYSTÈMES & WEB</div>
-                    <h1 class="detail-title">Déploiement d'un serveur Web Apache2 sous Linux Debian</h1>
-                    <div class="detail-badges">
-                        <span>Linux Debian</span><span>Apache2</span><span>HTML5 / CSS3</span><span>VirtualBox</span>
-                    </div>
-                </div>
-                <div class="detail-section">
-                    <h3>Présentation du projet</h3>
-                    <p>Installation et configuration d'un serveur HTTP Apache2 sur une machine virtuelle Linux Debian, puis mise en ligne d'un site web multi-pages codé en HTML/CSS.</p>
-                </div>
-                <div class="detail-section">
-                    <h3>Ce que ça m'a apporté</h3>
-                    <div class="appris-grid">
-                        <div class="appris-card">
-                            <strong>Administration Linux en CLI</strong>
-                            Gestion des droits sous <code>/var/www/html</code>, redémarrage des services via <code>systemctl</code> et vérification des ports en écoute.
-                        </div>
-                        <div class="appris-card">
-                            <strong>Architecture Client-Serveur</strong>
-                            Compréhension concrète des requêtes HTTP, de l'adressage réseau d'une VM et du déploiement d'un site statique.
-                        </div>
-                    </div>
-                </div>
-            `,
-            portfolio: `
-                <div class="detail-hero">
-                    <div class="detail-kicker">PROJET 03 • DÉVELOPPEMENT WEB</div>
-                    <h1 class="detail-title">Conception et hébergement de mon Portfolio sur GitHub Pages</h1>
-                    <div class="detail-badges">
-                        <span>HTML5 / CSS3</span><span>JavaScript Canvas</span><span>GitHub Pages</span>
-                    </div>
-                </div>
-                <div class="detail-section">
-                    <h3>Présentation du projet</h3>
-                    <p>Création de ce portfolio personnel en thème sombre avec animations sur Canvas, grille de projets interactive et hébergement continu via GitHub Pages.</p>
-                </div>
-                <div class="detail-section">
-                    <h3>Ce que ça m'a apporté</h3>
-                    <div class="appris-grid">
-                        <div class="appris-card">
-                            <strong>Déploiement web via GitHub</strong>
-                            Gestion d'un dépôt public, organisation des ressources statiques (HTML, images) et publication automatique avec GitHub Pages.
-                        </div>
-                        <div class="appris-card">
-                            <strong>Interface interactive sans dépendance</strong>
-                            Structuration d'une navigation fluide (grille de projets vers vue détaillée) et gestion des animations en JavaScript natif.
-                        </div>
                     </div>
                 </div>
             `
