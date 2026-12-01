@@ -4,803 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ylane Kamardine — Portfolio</title>
-    <style>
-        :root {
-            --bg: #080808;
-            --surface: #0f1012;
-            --surface-hover: #15171a;
-            --border: #222428;
-            --text: #f3f4f6;
-            --muted: #9ca3af;
-            --accent: #38bdf8;
-            --accent-emerald: #10b981;
-            --amber: #f59e0b;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* --- NAVBAR FLOTTANTE --- */
-        .top-bar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 100;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 22px 40px;
-            pointer-events: none;
-        }
-
-        .logo-mark {
-            pointer-events: auto;
-            font-weight: 900;
-            font-size: 1.4rem;
-            letter-spacing: -1px;
-            color: #fff;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .logo-mark span { color: var(--accent); }
-
-        .nav-pill {
-            pointer-events: auto;
-            background: rgba(15, 16, 18, 0.78);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--border);
-            padding: 6px;
-            border-radius: 12px;
-            display: flex;
-            gap: 4px;
-        }
-
-        .nav-pill a {
-            color: var(--muted);
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 500;
-            padding: 7px 14px;
-            border-radius: 8px;
-            transition: all 0.2s;
-        }
-
-        .nav-pill a:hover, .nav-pill a.active {
-            background: #ffffff;
-            color: #080808;
-        }
-
-        /* --- DOCK VERTICAL BAS DROITE --- */
-        .social-dock {
-            position: fixed;
-            right: 24px;
-            bottom: 24px;
-            z-index: 90;
-            background: rgba(15, 16, 18, 0.85);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 10px 8px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .social-dock a {
-            color: var(--muted);
-            width: 34px;
-            height: 34px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 8px;
-            transition: all 0.2s;
-            text-decoration: none;
-        }
-
-        .social-dock a:hover {
-            color: #fff;
-            background: rgba(255, 255, 255, 0.08);
-            transform: translateY(-2px);
-        }
-
-        /* --- HERO SECTION (REACT BITS STYLE) --- */
-        .hero {
-            position: relative;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 0 20px;
-            overflow: hidden;
-        }
-
-        #waves-canvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            opacity: 0.55;
-            pointer-events: none;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 900px;
-        }
-
-        .hero-name {
-            font-size: clamp(2.8rem, 7vw, 5.4rem);
-            font-weight: 800;
-            letter-spacing: -2px;
-            color: #ffffff;
-            line-height: 1.05;
-            margin-bottom: 20px;
-        }
-
-        /* Effet TrueFocus (React Bits) */
-        .true-focus {
-            display: inline-flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 18px;
-            font-size: clamp(1.1rem, 2.3vw, 1.55rem);
-            font-weight: 600;
-            position: relative;
-        }
-
-        .focus-word {
-            position: relative;
-            padding: 4px 12px;
-            color: #ffffff;
-            filter: blur(3.5px);
-            opacity: 0.45;
-            transition: filter 0.45s ease, opacity 0.45s ease;
-            cursor: pointer;
-            user-select: none;
-        }
-
-        .focus-word.active {
-            filter: blur(0px);
-            opacity: 1;
-        }
-
-        .focus-frame {
-            position: absolute;
-            pointer-events: none;
-            transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-            top: 0;
-            left: 0;
-            width: 0;
-            height: 0;
-        }
-
-        .focus-frame span {
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            border: 2px solid var(--accent);
-        }
-
-        .focus-frame .tl { top: -2px; left: -2px; border-right: 0; border-bottom: 0; }
-        .focus-frame .tr { top: -2px; right: -2px; border-left: 0; border-bottom: 0; }
-        .focus-frame .bl { bottom: -2px; left: -2px; border-right: 0; border-top: 0; }
-        .focus-frame .br { bottom: -2px; right: -2px; border-left: 0; border-top: 0; }
-
-        /* Badge circulaire rotatif en bas à gauche */
-        .scroll-badge {
-            position: absolute;
-            left: 40px;
-            bottom: 34px;
-            z-index: 3;
-            width: 84px;
-            height: 84px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            color: #fff;
-        }
-
-        .scroll-badge svg.ring {
-            width: 84px;
-            height: 84px;
-            animation: spinSlow 14s linear infinite;
-        }
-
-        .scroll-badge .center-icon {
-            position: absolute;
-            font-size: 1.1rem;
-            color: var(--accent);
-        }
-
-        @keyframes spinSlow {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        /* --- SECTIONS COMMUNES --- */
-        section {
-            max-width: 1080px;
-            margin: 0 auto;
-            padding: 100px 24px;
-        }
-
-        .section-heading {
-            text-align: center;
-            font-size: clamp(2rem, 4vw, 2.8rem);
-            font-weight: 800;
-            letter-spacing: -1px;
-            margin-bottom: 16px;
-            color: #fff;
-        }
-
-        .section-sub {
-            text-align: center;
-            color: var(--muted);
-            font-size: 0.96rem;
-            max-width: 640px;
-            margin: 0 auto 52px;
-        }
-
-        /* --- SECTION QUI JE SUIS --- */
-        .profile-banner {
-            max-width: 760px;
-            margin: 36px auto 0;
-            background: linear-gradient(145deg, #16181d, #0c0d10);
-            border: 1px solid #2a2d35;
-            border-radius: 16px;
-            padding: 24px 28px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-        }
-
-        .terminal-bar {
-            display: flex;
-            gap: 7px;
-            margin-bottom: 14px;
-        }
-
-        .terminal-bar span {
-            width: 11px;
-            height: 11px;
-            border-radius: 50%;
-            background: #2e3138;
-        }
-
-        .terminal-bar span:nth-child(1) { background: #ef4444; }
-        .terminal-bar span:nth-child(2) { background: #f59e0b; }
-        .terminal-bar span:nth-child(3) { background: #10b981; }
-
-        .profile-terminal {
-            font-family: "Consolas", "Courier New", monospace;
-            font-size: 0.88rem;
-            color: #d1d5db;
-            line-height: 1.7;
-        }
-
-        .profile-terminal .cmd { color: var(--accent); }
-        .profile-terminal .val { color: var(--accent-emerald); }
-
-        /* --- SECTION COMPÉTENCES BUT R&T (1RE ANNÉE) --- */
-        .competences-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-        }
-
-        .corner-box {
-            position: relative;
-            padding: 26px 24px;
-            background: rgba(255, 255, 255, 0.015);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: border-color 0.25s, transform 0.25s;
-        }
-
-        .corner-box:hover {
-            border-color: rgba(56, 189, 248, 0.4);
-            transform: translateY(-3px);
-        }
-
-        .corner-box::before, .corner-box::after {
-            content: "";
-            position: absolute;
-            width: 12px;
-            height: 12px;
-            border-color: #52525b;
-            border-style: solid;
-        }
-
-        .corner-box::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
-        .corner-box::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
-
-        .comp-level {
-            font-family: monospace;
-            font-size: 0.75rem;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 6px;
-            display: block;
-        }
-
-        .corner-box h3 {
-            font-size: 1.3rem;
-            font-weight: 800;
-            letter-spacing: 0.4px;
-            text-transform: uppercase;
-            margin-bottom: 4px;
-            color: #fff;
-        }
-
-        .comp-subtitle {
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: var(--accent-emerald);
-            margin-bottom: 14px;
-        }
-
-        .corner-box p {
-            color: var(--muted);
-            font-size: 0.9rem;
-            margin-bottom: 18px;
-        }
-
-        .skillset-label {
-            font-size: 0.76rem;
-            font-weight: 600;
-            color: #d1d5db;
-            margin-bottom: 10px;
-            display: block;
-        }
-
-        .pills-wrap {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 7px;
-        }
-
-        .skill-pill {
-            border: 1px solid #2e3138;
-            background: #0d0e11;
-            color: #e5e7eb;
-            font-size: 0.76rem;
-            padding: 4px 11px;
-            border-radius: 999px;
-        }
-
-        /* --- TIMELINE MON PARCOURS --- */
-        .timeline {
-            position: relative;
-            max-width: 860px;
-            margin: 48px auto 0;
-            padding: 10px 0;
-        }
-
-        .timeline::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 50%;
-            width: 2px;
-            transform: translateX(-50%);
-            background: linear-gradient(to bottom, var(--accent), var(--accent-emerald), rgba(56, 189, 248, 0.1));
-        }
-
-        .tl-item {
-            position: relative;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 56px;
-            margin-bottom: 54px;
-            align-items: start;
-        }
-
-        .tl-dot {
-            position: absolute;
-            left: 50%;
-            top: 6px;
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background: var(--accent);
-            border: 3px solid var(--bg);
-            box-shadow: 0 0 14px var(--accent);
-            transform: translateX(-50%);
-        }
-
-        .tl-left { text-align: right; }
-        .tl-right { text-align: left; }
-
-        .tl-title {
-            font-size: 1.08rem;
-            font-weight: 700;
-            color: #fff;
-        }
-
-        .tl-org {
-            color: var(--accent);
-            font-size: 0.88rem;
-            font-weight: 600;
-            margin: 2px 0;
-        }
-
-        .tl-year {
-            font-family: monospace;
-            color: var(--muted);
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-        }
-
-        .tl-desc {
-            color: #d1d5db;
-            font-size: 0.92rem;
-            line-height: 1.6;
-        }
-
-        /* --- CARTE PROJET UNIQUE CENTRÉE --- */
-        .projects-single-wrap {
-            max-width: 660px;
-            margin: 48px auto 0;
-        }
-
-        .project-card {
-            position: relative;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 30px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            cursor: pointer;
-            overflow: hidden;
-            transition: background 0.25s, border-color 0.25s, transform 0.25s;
-        }
-
-        .project-card::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(56, 189, 248, 0.14), transparent 70%);
-            opacity: 0;
-            transition: opacity 0.3s;
-            pointer-events: none;
-        }
-
-        .project-card:hover::before { opacity: 1; }
-        .project-card:hover {
-            background: var(--surface-hover);
-            border-color: rgba(56, 189, 248, 0.45);
-            transform: translateY(-3px);
-        }
-
-        .card-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-
-        .proj-num {
-            font-size: 2.6rem;
-            font-weight: 800;
-            line-height: 1;
-            color: #ffffff;
-            letter-spacing: -1px;
-        }
-
-        .proj-meta-right { text-align: right; }
-
-        .proj-name {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: #fff;
-        }
-
-        .proj-role {
-            font-size: 0.85rem;
-            color: var(--muted);
-            margin-bottom: 8px;
-        }
-
-        .proj-tags {
-            display: flex;
-            justify-content: flex-end;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-
-        .proj-tags span {
-            font-family: monospace;
-            font-size: 0.75rem;
-            background: #16181d;
-            border: 1px solid #2a2d35;
-            color: var(--accent);
-            padding: 3px 9px;
-            border-radius: 5px;
-        }
-
-        .proj-thumb {
-            width: 100%;
-            height: 260px;
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-            background: #111317;
-            position: relative;
-        }
-
-        .proj-thumb img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.35s ease;
-        }
-
-        .project-card:hover .proj-thumb img { transform: scale(1.03); }
-
-        .open-hint {
-            margin-top: 16px;
-            font-size: 0.88rem;
-            color: var(--accent);
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        /* --- VUE DÉTAILLÉE D'UN PROJET (PAGE INTERNE) --- */
-        #project-detail-view {
-            display: none;
-            min-height: 100vh;
-            max-width: 960px;
-            margin: 0 auto;
-            padding: 105px 24px 90px;
-        }
-
-        #project-detail-view.active { display: block; }
-        #main-portfolio.hidden { display: none; }
-
-        .back-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            color: #fff;
-            padding: 9px 16px;
-            border-radius: 10px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-            margin-bottom: 28px;
-            transition: all 0.2s;
-        }
-
-        .back-btn:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-
-        .detail-hero {
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 24px;
-            margin-bottom: 32px;
-        }
-
-        .detail-kicker {
-            font-family: monospace;
-            color: var(--accent);
-            font-size: 0.88rem;
-            margin-bottom: 8px;
-        }
-
-        .detail-title {
-            font-size: clamp(1.7rem, 3.5vw, 2.4rem);
-            font-weight: 800;
-            letter-spacing: -0.8px;
-            margin-bottom: 14px;
-        }
-
-        .detail-badges {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .detail-badges span {
-            font-family: monospace;
-            font-size: 0.8rem;
-            padding: 4px 11px;
-            border-radius: 6px;
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            color: var(--accent);
-        }
-
-        .detail-section {
-            margin-bottom: 36px;
-        }
-
-        .detail-section h3 {
-            font-size: 1.2rem;
-            color: #fff;
-            margin-bottom: 12px;
-            border-left: 3px solid var(--accent);
-            padding-left: 12px;
-        }
-
-        .detail-section p {
-            color: #d1d5db;
-            margin-bottom: 14px;
-        }
-
-        .detail-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 14px 0 20px;
-            font-size: 0.9rem;
-        }
-
-        .detail-table th, .detail-table td {
-            padding: 10px 12px;
-            border: 1px solid var(--border);
-            text-align: left;
-        }
-
-        .detail-table th {
-            background: var(--surface);
-            color: var(--accent);
-        }
-
-        .code-block {
-            background: #0d0f12;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 16px;
-            font-family: "Consolas", "Courier New", monospace;
-            font-size: 0.86rem;
-            color: #a5d6ff;
-            overflow-x: auto;
-            margin: 12px 0 18px;
-            line-height: 1.55;
-        }
-
-        .galere-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 16px;
-        }
-
-        .galere-card {
-            background: rgba(245, 158, 11, 0.06);
-            border: 1px solid rgba(245, 158, 11, 0.25);
-            border-left: 3px solid var(--amber);
-            border-radius: 10px;
-            padding: 16px 18px;
-        }
-
-        .galere-card strong {
-            display: block;
-            color: var(--amber);
-            margin-bottom: 6px;
-        }
-
-        .appris-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 16px;
-        }
-
-        .appris-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-left: 3px solid var(--accent-emerald);
-            border-radius: 10px;
-            padding: 16px 18px;
-        }
-
-        .appris-card strong {
-            display: block;
-            color: var(--accent-emerald);
-            margin-bottom: 6px;
-        }
-
-        .screenshots-stack {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 24px;
-        }
-
-        .shot-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            overflow: hidden;
-            cursor: zoom-in;
-        }
-
-        .shot-card img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        .shot-card figcaption {
-            padding: 13px 16px;
-            font-size: 0.9rem;
-            color: #d1d5db;
-            border-top: 1px solid var(--border);
-        }
-
-        /* --- CONTACT FOOTER --- */
-        .contact-box {
-            text-align: center;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 48px 24px;
-        }
-
-        .email-plain {
-            margin-top: 12px;
-            font-family: "Consolas", "Courier New", monospace;
-            font-size: clamp(1.1rem, 2.5vw, 1.45rem);
-            font-weight: 700;
-            color: var(--accent);
-            user-select: all;
-        }
-
-        /* Lightbox */
-        .lightbox {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.9);
-            z-index: 9999;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            padding: 20px;
-            cursor: zoom-out;
-        }
-
-        .lightbox.active { display: flex; }
-        .lightbox img { max-width: 94vw; max-height: 82vh; border-radius: 8px; border: 1px solid var(--border); }
-        .lightbox-caption { color: #fff; margin-top: 12px; text-align: center; max-width: 780px; }
-
-        @media (max-width: 850px) {
-            .competences-grid { grid-template-columns: 1fr; }
-            .timeline::before { left: 16px; }
-            .tl-item { grid-template-columns: 1fr; padding-left: 40px; gap: 8px; }
-            .tl-dot { left: 16px; }
-            .tl-left { text-align: left; }
-            .top-bar { padding: 16px 20px; }
-            .scroll-badge { display: none; }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -827,12 +31,10 @@
         </a>
     </aside>
 
-    <!-- ========================================================= -->
-    <!-- VUE PRINCIPALE DU PORTFOLIO                               -->
-    <!-- ========================================================= -->
+    <!-- VUE PRINCIPALE DU PORTFOLIO -->
     <div id="main-portfolio">
 
-        <!-- 1. HERO SECTION -->
+        <!-- 1. ACCUEIL (HERO) -->
         <section class="hero" id="accueil">
             <canvas id="waves-canvas"></canvas>
             <div class="hero-content">
@@ -857,7 +59,7 @@
                         <textPath href="#circlePath">SCROLL • DOWN • PORTFOLIO •</textPath>
                     </text>
                 </svg>
-                <span class="center-icon">↓</span>
+                <span class="center-icon">&darr;</span>
             </a>
         </section>
 
@@ -870,22 +72,21 @@
                 </div>
                 <div class="profile-terminal">
                     <div><span class="cmd">ylane@iut-rt:~$</span> whoami</div>
-                    <div class="val">Ylane Kamardine — Étudiant en 1re année de BUT Réseaux & Télécommunications</div>
+                    <div class="val">Ylane Kamardine — Étudiant en 1re année de BUT Réseaux &amp; Télécommunications</div>
                     <div><span class="cmd">ylane@iut-rt:~$</span> pwd</div>
                     <div>/iut-la-reunion/campus-saint-pierre</div>
                 </div>
             </div>
         </section>
 
-        <!-- 3. COMPÉTENCES OFFICIELLES BUT R&T (1RE ANNÉE) -->
+        <!-- 3. MES COMPÉTENCES (BUT R&T 1RE ANNÉE) -->
         <section id="competences">
             <h2 class="section-heading">Mes Compétences</h2>
             <p class="section-sub">
-                Les trois compétences du référentiel national de 1re année du BUT Réseaux & Télécommunications (Niveau 1).
+                Les trois compétences du référentiel national de 1re année du BUT Réseaux &amp; Télécommunications (Niveau 1).
             </p>
 
             <div class="competences-grid">
-                <!-- COMPÉTENCE 1 : ADMINISTRER -->
                 <div class="corner-box">
                     <div>
                         <span class="comp-level">Compétence 01 • Niveau 1</span>
@@ -896,17 +97,16 @@
                         </p>
                     </div>
                     <div>
-                        <span class="skillset-label">Notions & Outils</span>
+                        <span class="skillset-label">Notions &amp; Outils</span>
                         <div class="pills-wrap">
                             <span class="skill-pill">VLAN</span>
-                            <span class="skill-pill">ACL & Sécurité</span>
+                            <span class="skill-pill">ACL &amp; Sécurité</span>
                             <span class="skill-pill">Linux / Windows</span>
                             <span class="skill-pill">Wireshark</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- COMPÉTENCE 2 : CONNECTER -->
                 <div class="corner-box">
                     <div>
                         <span class="comp-level">Compétence 02 • Niveau 1</span>
@@ -917,7 +117,7 @@
                         </p>
                     </div>
                     <div>
-                        <span class="skillset-label">Notions & Outils</span>
+                        <span class="skillset-label">Notions &amp; Outils</span>
                         <div class="pills-wrap">
                             <span class="skill-pill">Brassage RJ45</span>
                             <span class="skill-pill">Analyse de signaux</span>
@@ -926,18 +126,17 @@
                     </div>
                 </div>
 
-                <!-- COMPÉTENCE 3 : PROGRAMMER -->
                 <div class="corner-box">
                     <div>
                         <span class="comp-level">Compétence 03 • Niveau 1</span>
                         <h3>Programmer</h3>
-                        <div class="comp-subtitle">Créer des outils et applications pour les R&T</div>
+                        <div class="comp-subtitle">Créer des outils et applications pour les R&amp;T</div>
                         <p>
                             S'intégrer dans un service informatique : traduire un algorithme en programme, lire, corriger et exécuter du code, maîtriser l'architecture d'un site Web et collaborer avec des outils numériques.
                         </p>
                     </div>
                     <div>
-                        <span class="skillset-label">Notions & Outils</span>
+                        <span class="skillset-label">Notions &amp; Outils</span>
                         <div class="pills-wrap">
                             <span class="skill-pill">Python</span>
                             <span class="skill-pill">Langage C</span>
@@ -948,14 +147,14 @@
             </div>
         </section>
 
-        <!-- 4. MON PARCOURS (TIMELINE) -->
+        <!-- 4. MON PARCOURS -->
         <section id="parcours">
             <h2 class="section-heading">Mon Parcours</h2>
             <div class="timeline">
                 <div class="tl-item">
                     <div class="tl-dot"></div>
                     <div class="tl-left">
-                        <div class="tl-title">BUT Réseaux & Télécommunications</div>
+                        <div class="tl-title">BUT Réseaux &amp; Télécommunications</div>
                         <div class="tl-org">IUT de La Réunion — Saint-Pierre</div>
                         <div class="tl-year">2026 — 2027</div>
                     </div>
@@ -980,7 +179,7 @@
                     <div class="tl-dot"></div>
                     <div class="tl-left">
                         <div class="tl-title">Baccalauréat Général</div>
-                        <div class="tl-org">Mayotte — Spécialités Maths & NSI</div>
+                        <div class="tl-org">Mayotte — Spécialités Maths &amp; NSI</div>
                         <div class="tl-year">2025</div>
                     </div>
                     <div class="tl-right tl-desc">
@@ -990,33 +189,10 @@
             </div>
         </section>
 
-        <!-- 5. MES PROJETS (PROJET 01 UNIQUEMENT) -->
+        <!-- 5. MES PROJETS (REMPLI AUTOMATIQUEMENT DEPUIS projets.js) -->
         <section id="projets">
             <h2 class="section-heading">Mes Projets</h2>
-            <div class="projects-single-wrap">
-                <article class="project-card" onclick="openProject('vlan')">
-                    <div class="card-top">
-                        <span class="proj-num">01</span>
-                        <div class="proj-meta-right">
-                            <div class="proj-name">Architecture VLAN & ACL</div>
-                            <div class="proj-role">TP R1.03 — Réseaux locaux sur baie Cisco</div>
-                            <div class="proj-tags">
-                                <span>Switchs Cisco</span>
-                                <span>VLAN</span>
-                                <span>ACL</span>
-                                <span>Linux / Windows</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="proj-thumb">
-                        <img src="images/baie-brassage.jpg" alt="Baie de brassage Cisco">
-                    </div>
-                    <div class="open-hint">
-                        <span>Cliquer pour ouvrir le projet, les captures et mon retour d'expérience</span>
-                        <span>→</span>
-                    </div>
-                </article>
-            </div>
+            <div id="projects-container"></div>
         </section>
 
         <!-- 6. CONTACT -->
@@ -1029,11 +205,9 @@
 
     </div>
 
-    <!-- ========================================================= -->
-    <!-- VUE DÉTAILLÉE D'UN PROJET (S'OUVRE AU CLIC SUR LA CARTE)  -->
-    <!-- ========================================================= -->
+    <!-- VUE DÉTAILLÉE D'UN PROJET -->
     <div id="project-detail-view">
-        <button class="back-btn" onclick="closeProject()">← Retour aux projets</button>
+        <button class="back-btn" onclick="closeProject()">&larr; Retour aux projets</button>
         <div id="detail-content"></div>
     </div>
 
@@ -1043,218 +217,8 @@
         <div class="lightbox-caption" id="lightbox-caption"></div>
     </div>
 
-    <script>
-        /* --- 1. ANIMATION VAGUES (FOND HERO) --- */
-        const canvas = document.getElementById('waves-canvas');
-        const ctx = canvas.getContext('2d');
-        let width, height, tick = 0;
-
-        function resizeCanvas() {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        function drawWaves() {
-            ctx.clearRect(0, 0, width, height);
-            const lines = 14;
-            for (let i = 0; i < lines; i++) {
-                ctx.beginPath();
-                const alpha = 0.08 + (i / lines) * 0.22;
-                ctx.strokeStyle = `rgba(180, 210, 235, ${alpha})`;
-                ctx.lineWidth = 1.1;
-
-                for (let x = 0; x <= width; x += 12) {
-                    const y = height * 0.62
-                        + Math.sin(x * 0.0035 + tick + i * 0.18) * (45 + i * 4)
-                        + Math.cos(x * 0.002 - tick * 0.7) * 25;
-                    if (x === 0) ctx.moveTo(x, y);
-                    else ctx.lineTo(x, y);
-                }
-                ctx.stroke();
-            }
-            tick += 0.012;
-            requestAnimationFrame(drawWaves);
-        }
-        drawWaves();
-
-        /* --- 2. EFFET TRUEFOCUS (CADRE SUR LES 3 COMPÉTENCES) --- */
-        const words = document.querySelectorAll('.focus-word');
-        const frame = document.getElementById('focus-frame');
-        const focusContainer = document.getElementById('true-focus');
-        let currentIndex = 0;
-
-        function moveFocusFrame(index) {
-            words.forEach((w, i) => w.classList.toggle('active', i === index));
-            const target = words[index];
-            const parentRect = focusContainer.getBoundingClientRect();
-            const rect = target.getBoundingClientRect();
-
-            frame.style.left = (rect.left - parentRect.left) + 'px';
-            frame.style.top = (rect.top - parentRect.top) + 'px';
-            frame.style.width = rect.width + 'px';
-            frame.style.height = rect.height + 'px';
-        }
-
-        words.forEach((word, idx) => {
-            word.addEventListener('mouseenter', () => {
-                currentIndex = idx;
-                moveFocusFrame(currentIndex);
-            });
-        });
-
-        window.addEventListener('load', () => moveFocusFrame(0));
-        window.addEventListener('resize', () => moveFocusFrame(currentIndex));
-        setInterval(() => {
-            currentIndex = (currentIndex + 1) % words.length;
-            moveFocusFrame(currentIndex);
-        }, 2600);
-
-        /* --- 3. EFFET SPOTLIGHT AU SURVOL DE LA CARTE PROJET --- */
-        document.querySelectorAll('.project-card').forEach(card => {
-            card.addEventListener('mousemove', e => {
-                const rect = card.getBoundingClientRect();
-                card.style.setProperty('--x', (e.clientX - rect.left) + 'px');
-                card.style.setProperty('--y', (e.clientY - rect.top) + 'px');
-            });
-        });
-
-        /* --- 4. CONTENU DÉTAILLÉ DU PROJET 01 --- */
-        const projectsData = {
-            vlan: `
-                <div class="detail-hero">
-                    <div class="detail-kicker">PROJET 01 • RESSOURCE R1.03 — RÉSEAUX LOCAUX (COMPÉTENCES ADMINISTRER & CONNECTER)</div>
-                    <h1 class="detail-title">Segmentation VLAN, lien Trunk 802.1Q et sécurisation VTY sur baie Cisco</h1>
-                    <div class="detail-badges">
-                        <span>Switchs Cisco Gigabit</span>
-                        <span>VLAN & 802.1Q</span>
-                        <span>ACL Standard</span>
-                        <span>Linux & Windows</span>
-                        <span>Travail en binôme</span>
-                    </div>
-                </div>
-
-                <div class="detail-section">
-                    <h3>Présentation du projet</h3>
-                    <p>
-                        Réalisé en binôme directement sur <strong>matériel physique dans la baie de TP</strong> (deux commutateurs Cisco 28 ports Gigabit et 6 postes clients sous Linux et Windows), ce projet avait pour but de segmenter un réseau local en 4 VLANs distincts afin d'isoler les flux par catégories d'utilisateurs et de verrouiller l'accès d'administration des switchs.
-                    </p>
-                    <table class="detail-table">
-                        <thead>
-                            <tr><th>VLAN</th><th>Nom</th><th>Sous-réseau</th><th>Interfaces</th><th>Postes</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td><strong>VLAN 10</strong></td><td>personnels</td><td>172.17.10.0/24</td><td>Gi1/0/11 – 17</td><td>PC1 & PC4 (Windows)</td></tr>
-                            <tr><td><strong>VLAN 20</strong></td><td>etudiants</td><td>172.17.20.0/24</td><td>Gi1/0/18 – 24</td><td>PC2 & PC5 (Linux)</td></tr>
-                            <tr><td><strong>VLAN 30</strong></td><td>invites</td><td>172.17.30.0/24</td><td>Gi1/0/6 – 10</td><td>PC3 & PC6 (Linux)</td></tr>
-                            <tr><td><strong>VLAN 99</strong></td><td>gestion (natif)</td><td>172.17.99.0/24</td><td>Gi1/0/2 – 5</td><td>Administration (.23 / .30)</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <div class="detail-section">
-                    <h3>Ce que j'ai mis en place techniquement</h3>
-                    <p>
-                        Après avoir vérifié que les commutateurs étaient vierges et désactivé tous les ports inutilisés par sécurité (<code>shutdown</code>), j'ai configuré les VLANs, le lien multi-VLAN <strong>IEEE 802.1Q</strong> entre SW1 et SW2 (avec le VLAN 99 comme VLAN natif), puis restreint l'accès Telnet grâce à une <strong>ACL standard</strong> :
-                    </p>
-                    <div class="code-block">SW1(config)# interface gi1/0/1
-SW1(config-if)# switchport mode trunk
-SW1(config-if)# switchport trunk allowed vlan 10,20,30,99
-SW1(config-if)# switchport trunk native vlan 99
-
-SW1(config)# access-list 1 permit 172.17.99.0 0.0.0.255
-SW1(config)# line vty 0 15
-SW1(config-line)# access-class 1 in</div>
-                </div>
-
-                <div class="detail-section">
-                    <h3>Là où j'ai galéré (et comment j'ai résolu)</h3>
-                    <div class="galere-grid">
-                        <div class="galere-card">
-                            <strong>1. Les commandes du sujet ne passaient pas sur les switchs</strong>
-                            Le sujet indiquait des ports FastEthernet (<code>fa0/1-24</code>), mais nos vrais switchs avaient 28 ports Gigabit (<code>gi1/0/1-28</code>). J'ai diagnostiqué les interfaces avec <code>show ip interface brief</code> et transposé toute la configuration.
-                        </div>
-                        <div class="galere-card">
-                            <strong>2. Erreur d'adressage IP sous Linux</strong>
-                            En configurant les cartes réseau en ligne de commande, l'oubli du mot-clé <code>dev</code> dans <code>ip addr add</code> renvoyait une erreur. J'ai corrigé avec <code>sudo ip addr add 172.17.30.23/24 dev eno1</code> et contrôlé avec <code>ip a</code>.
-                        </div>
-                        <div class="galere-card">
-                            <strong>3. Comprendre pourquoi un ping échoue après changement de VLAN</strong>
-                            En basculant PC1 dans le VLAN 20 sans changer son IP (<code>172.17.10.21</code>), le ping vers PC2 (<code>172.17.20.22</code>) restait bloqué : il a fallu réaligner le niveau 2 (VLAN) et le niveau 3 (sous-réseau IP).
-                        </div>
-                    </div>
-                </div>
-
-                <div class="detail-section">
-                    <h3>Ce que ce projet m'a apporté</h3>
-                    <div class="appris-grid">
-                        <div class="appris-card">
-                            <strong>Manipuler du vrai matériel en baie</strong>
-                            Câbler physiquement la baie, gérer les ports console et adapter les commandes à la réalité du matériel plutôt que de suivre aveuglément un énoncé.
-                        </div>
-                        <div class="appris-card">
-                            <strong>Distinguer Niveau 2 et Niveau 3</strong>
-                            Comprendre concrètement comment les VLANs isolent les domaines de diffusion et comment l'étiquetage 802.1Q permet de faire transiter plusieurs réseaux sur un seul câble Trunk.
-                        </div>
-                        <div class="appris-card">
-                            <strong>Réflexe de sécurité réseau</strong>
-                            Ne jamais laisser le VLAN 1 par défaut comme VLAN natif ou d'administration, et toujours filtrer les accès distants (VTY) par ACL.
-                        </div>
-                    </div>
-                </div>
-
-                <div class="detail-section">
-                    <h3>Captures d'écran & preuves de réalisation</h3>
-                    <p style="font-size:0.88rem; color:var(--muted);">Clique sur une capture pour l'agrandir en plein écran.</p>
-                    <div class="screenshots-stack">
-                        <figure class="shot-card" onclick="openLightbox(this)">
-                            <img src="images/baie-brassage.jpg" alt="Installation physique dans la baie">
-                            <figcaption>Installation physique et brassage des câbles RJ45 sur les deux commutateurs Cisco de la baie.</figcaption>
-                        </figure>
-                        <figure class="shot-card" onclick="openLightbox(this)">
-                            <img src="images/show-trunk.png" alt="Vérification show interfaces trunk">
-                            <figcaption>Vérification du lien multi-VLAN avec <code>show interfaces trunk</code> : Gi1/0/1 actif en 802.1Q avec VLAN natif 99.</figcaption>
-                        </figure>
-                        <figure class="shot-card" onclick="openLightbox(this)">
-                            <img src="images/test-acl.png" alt="Validation connectivité VLAN 99">
-                            <figcaption>Test de connectivité inter-switch sur le VLAN de gestion 99 (<code>ping 172.17.99.12</code> réussi à 100 %).</figcaption>
-                        </figure>
-                    </div>
-                </div>
-            `
-        };
-
-        function openProject(id) {
-            document.getElementById('detail-content').innerHTML = projectsData[id];
-            document.getElementById('main-portfolio').classList.add('hidden');
-            document.getElementById('project-detail-view').classList.add('active');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function closeProject() {
-            document.getElementById('project-detail-view').classList.remove('active');
-            document.getElementById('main-portfolio').classList.remove('hidden');
-        }
-
-        function openLightbox(fig) {
-            const img = fig.querySelector('img');
-            const caption = fig.querySelector('figcaption').innerText;
-            document.getElementById('lightbox-img').src = img.src;
-            document.getElementById('lightbox-caption').textContent = caption;
-            document.getElementById('lightbox').classList.add('active');
-        }
-
-        function closeLightbox() {
-            document.getElementById('lightbox').classList.remove('active');
-        }
-
-        document.addEventListener('keydown', e => {
-            if (e.key === 'Escape') {
-                closeLightbox();
-                closeProject();
-            }
-        });
-    </script>
+    <!-- FICHIERS JAVASCRIPT SÉPARÉS -->
+    <script src="projets.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
