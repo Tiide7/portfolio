@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projet 02 — Canal Hertzien WiFi &amp; Cartographie | Ylane Kamardine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- BARRE DE NAVIGATION -->
+    <header class="top-bar">
+        <a href="index.html#accueil" class="logo-mark">YK<span>.</span></a>
+        <nav class="nav-pill">
+            <a href="index.html#accueil">Accueil</a>
+            <a href="index.html#qui-suis-je">Qui je suis</a>
+            <a href="index.html#competences">Compétences</a>
+            <a href="index.html#parcours">Parcours / CV</a>
+            <a href="index.html#projets" class="active">Projets</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- DOCK FLOTTANT BAS DROITE -->
+    <aside class="social-dock" aria-label="Liens rapides">
+        <a href="https://github.com/Tiide7" target="_blank" title="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+        <a href="index.html#contact" title="Contact">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </a>
+    </aside>
+
+    <main class="project-detail-page">
+        <a href="index.html#projets" class="back-btn">&larr; Retour aux projets</a>
+
+        <div class="detail-hero">
+            <div class="detail-kicker">PROJET 02 • SAÉ 1.03 — DÉCOUVRIR UN DISPOSITIF DE TRANSMISSION (COMPÉTENCE CONNECTER)</div>
+            <h1 class="detail-title">Étude du canal de transmission hertzien WiFi et cartographie de couverture</h1>
+            <div class="detail-badges">
+                <span>WiFi 2,4 GHz</span>
+                <span>NetSpot</span>
+                <span>Analyse spectrale</span>
+                <span>dBm / mW &amp; SNR</span>
+                <span>Cartographie RF</span>
+            </div>
+        </div>
+
+        <div class="detail-section">
+            <h3>Présentation du projet</h3>
+            <p>
+                Réalisé dans le cadre de la <strong>SAÉ 1.03</strong> à l'IUT de La Réunion, ce TP consistait à utiliser mon ordinateur portable comme appareil de mesure nomade avec le logiciel <strong>NetSpot</strong> afin d'analyser le spectre radioélectrique WiFi (bande 2,4 GHz), relever les caractéristiques des bornes du département R&amp;T et cartographier l'atténuation du signal dans le bâtiment.
+            </p>
+            <table class="detail-table">
+                <thead>
+                    <tr>
+                        <th>Zone de mesure</th>
+                        <th>Réseau (SSID)</th>
+                        <th>Canal / Fréquence</th>
+                        <th>Sécurité</th>
+                        <th>Puissance</th>
+                        <th>SNR</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Salle de TP</strong></td><td>RT-WIFI</td><td>Canal 1 (2412 MHz)</td><td>WPA2-Personal</td><td>-49 dBm</td><td>55 dB</td></tr>
+                    <tr><td><strong>Salle de TP</strong></td><td>eduroam</td><td>Canal 5 (2432 MHz)</td><td>WPA2-Enterprise</td><td>-72 dBm</td><td>28 dB</td></tr>
+                    <tr><td><strong>Salle de TP</strong></td><td>Kampus</td><td>Canal 9 (2452 MHz)</td><td>Ouvert (-)</td><td>-83 dBm</td><td>15 dB</td></tr>
+                    <tr><td><strong>Point B (couloir)</strong></td><td>RT-WIFI / eduroam</td><td>Canal 1 / Canal 5</td><td>WPA2</td><td>-64 / -82 dBm</td><td>37 / 16 dB</td></tr>
+                    <tr><td><strong>Point D (extrémité)</strong></td><td>RT-WIFI / Kampus / eduroam</td><td>Canal 1 / 1 / 5</td><td>WPA2 / Ouvert</td><td>-67 / -83 / -85 dBm</td><td>34 / 15 / 13 dB</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="detail-section">
+            <h3>Ce que j'ai mis en place techniquement</h3>
+            <p>
+                J'ai d'abord effectué une acquisition spectrale en salle de TP pour relever les puissances crêtes en <strong>dBm</strong> et les convertir en <strong>milliwatts (mW)</strong>. Ensuite, j'ai réalisé des relevés nomades aux points <strong>B</strong> et <strong>D</strong> du plan du bâtiment R&amp;T, puis calculé par interpolation linéaire les niveaux de puissance des zones intermédiaires (<code>x</code>, <code>f</code>, <code>g</code>, <code>h</code>, <code>i</code>) pour produire une carte thermique de couverture du canal 1 :
+            </p>
+            <div class="code-block">Conversion logarithmique dBm &rarr; mW :
+P(mW) = 1 mW &times; 10^(P(dBm) / 10)
+&bull; RT-WIFI (-49 dBm) : 10^(-4,9) = 0,0000126 mW  (1,26 &times; 10^-5 mW)
+&bull; eduroam (-72 dBm) : 10^(-7,2) = 0,0000000631 mW (6,31 &times; 10^-8 mW)
+&bull; Kampus  (-83 dBm) : 10^(-8,3) = 0,00000000501 mW (5,01 &times; 10^-9 mW)
+
+Interpolation sur le plan du bâtiment R&amp;T (Canal 1 — RT-WIFI) :
+&bull; x (moyenne entre B = -64 dBm et C = -62 dBm) = -63 dBm
+&bull; Progression linéaire entre E (-64 dBm) et D (-67 dBm) sur 5 cases (pas de -0,6 dBm) :
+  f = -64,6 dBm | g = -65,2 dBm | h = -65,8 dBm | i = -66,4 dBm</div>
+        </div>
+
+        <div class="detail-section">
+            <h3>Là où j'ai galéré (et comment j'ai résolu)</h3>
+            <div class="galere-grid">
+                <div class="galere-card">
+                    <strong>1. Représenter les puissances en milliwatts sur un graphique</strong>
+                    En traçant l'histogramme en mW, seule la barre de <code>RT-WIFI</code> apparaissait alors qu'<code>eduroam</code> et <code>Kampus</code> semblaient à zéro. J'ai compris que l'écart linéaire (facteur 2 500 entre les signaux) écrasait les valeurs faibles, ce qui justifie l'usage de l'échelle logarithmique en dBm.
+                </div>
+                <div class="galere-card">
+                    <strong>2. Lire un spectre saturé et des réseaux qui disparaissent</strong>
+                    Sur la bande 2,4 GHz, plusieurs bornes se superposaient sur les mêmes canaux et <code>Kampus</code> devenait hors de portée au point B. J'ai filtré les réseaux actifs dans NetSpot et croisé le BSSID et le canal pour ne pas confondre deux points d'accès portant le même SSID.
+                </div>
+                <div class="galere-card">
+                    <strong>3. Estimer la couverture entre deux points de mesure</strong>
+                    Pour colorier le plan quadrillé sans mesurer chaque mètre carré, il fallait déduire la puissance des cases intermédiaires entre E (-64 dBm) et D (-67 dBm). J'ai découpé l'écart en 5 intervalles réguliers de -0,6 dBm pour obtenir une gradation cohérente.
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-section">
+            <h3>Ce que ce projet m'a apporté techniquement</h3>
+            <div class="appris-grid">
+                <div class="appris-card">
+                    <strong>Lire un spectre radioélectrique</strong>
+                    Identifier les canaux WiFi 2,4 GHz, la largeur de bande (20 MHz), l'adresse MAC de la borne (BSSID), le chiffrement WPA2 et la qualité réelle du lien via le rapport signal/bruit (SNR).
+                </div>
+                <div class="appris-card">
+                    <strong>Maîtriser les unités dBm et mW</strong>
+                    Passer d'une puissance linéaire en milliwatts à une échelle logarithmique en dBm et comprendre pourquoi cette unité est indispensable en télécommunications.
+                </div>
+                <div class="appris-card">
+                    <strong>Modéliser l'atténuation d'un signal</strong>
+                    Visualiser concrètement comment la distance et les cloisons d'un bâtiment affaiblissent une onde radio et comment cartographier une zone de couverture.
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-section reflexivite-section">
+            <h3>Réflexivité — Ce que ce projet m'a apporté sur le plan personnel</h3>
+            <p class="reflexivite-intro">Au-delà de la technique, voici ce que cette réalisation m'a appris sur ma façon de travailler et de réagir face aux difficultés :</p>
+            <div class="reflexivite-grid">
+                <div class="reflexivite-card">
+                    <div>
+                        <span class="reflexivite-tag">01 • Rigueur scientifique</span>
+                        <strong>S'appuyer sur des mesures précises plutôt que sur des impressions</strong>
+                    </div>
+                    <p>Avant ce TP, le WiFi était pour moi quelque chose d'invisible qu'on jugeait uniquement au nombre de barres sur l'écran. Apprendre à relever des valeurs chiffrées et à les vérifier m'a rendu plus rigoureux dans mon approche des problèmes.</p>
+                </div>
+                <div class="reflexivite-card">
+                    <div>
+                        <span class="reflexivite-tag">02 • Esprit critique</span>
+                        <strong>Prendre du recul face à un graphique qui paraît faux</strong>
+                    </div>
+                    <p>Quand mon graphique en milliwatts n'affichait qu'une seule barre, j'ai d'abord cru à une erreur de calcul. En prenant le temps d'analyser l'échelle, j'ai compris le phénomène physique derrière et su l'expliquer clairement.</p>
+                </div>
+                <div class="reflexivite-card">
+                    <div>
+                        <span class="reflexivite-tag">03 • Autonomie sur le terrain</span>
+                        <strong>Organiser ses relevés nomades dans le bâtiment</strong>
+                    </div>
+                    <p>Se déplacer dans les couloirs du département avec son PC pour effectuer des scans demandait de bien repérer sa position exacte sur le plan et de noter méthodiquement chaque relevé pour ne pas mélanger les points.</p>
+                </div>
+                <div class="reflexivite-card">
+                    <div>
+                        <span class="reflexivite-tag">04 • Clarté &amp; Synthèse</span>
+                        <strong>Traduire des chiffres bruts en visuel compréhensible</strong>
+                    </div>
+                    <p>Transformer une série de mesures en dBm en une carte colorée directement lisible sur le plan du bâtiment m'a appris à présenter des résultats techniques de manière visuelle et accessible.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-section" id="captures">
+            <h3>Captures d'écran &amp; preuves de réalisation</h3>
+            <p style="font-size:0.88rem; color:var(--muted);">Clique sur une capture pour l'agrandir en plein écran.</p>
+            <div class="screenshots-stack">
+                <a href="#wifi-shot-1" class="shot-card">
+                    <img src="images/wifi-01-spectre-salle.png" alt="Spectre WiFi 2,4 GHz relevé avec NetSpot en salle de TP">
+                    <div class="shot-caption">Acquisition spectrale avec <strong>NetSpot</strong> en salle de TP (bande 2,4 GHz) : relevé des canaux, fréquences, BSSID et puissances de <code>RT-WIFI</code> (-49 dBm), <code>eduroam</code> (-72 dBm) et <code>Kampus</code> (-83 dBm).</div>
+                </a>
+                <a href="#wifi-shot-2" class="shot-card">
+                    <img src="images/wifi-02-graphique-mw.png" alt="Histogramme comparatif des puissances en milliwatts">
+                    <div class="shot-caption">Comparaison des puissances crêtes converties en milliwatts (mW) : mise en évidence de l'intérêt de l'échelle logarithmique en dBm face aux écarts de puissance.</div>
+                </a>
+                <a href="#wifi-shot-3" class="shot-card">
+                    <img src="images/wifi-05-plan-points-bd.png" alt="Localisation des points de mesure B et D sur le plan du département RT">
+                    <div class="shot-caption">Repérage des deux points de mesure nomades (<strong>Point B</strong> et <strong>Point D</strong>) sur le plan du bâtiment Enseignement R&amp;T.</div>
+                </a>
+                <a href="#wifi-shot-4" class="shot-card">
+                    <img src="images/wifi-03-mesures-point-d.png" alt="Relevé détaillé des réseaux WiFi au Point D">
+                    <div class="shot-caption">Relevé des paramètres radio au <strong>Point D</strong> : <code>RT-WIFI</code> à -67 dBm (SNR 34), <code>Kampus</code> à -83 dBm (SNR 15) et <code>eduroam</code> à -85 dBm (SNR 13).</div>
+                </a>
+                <a href="#wifi-shot-5" class="shot-card">
+                    <img src="images/wifi-04-spectre-point-b.png" alt="Spectre des canaux 2,4 GHz au Point B">
+                    <div class="shot-caption">Spectre 2,4 GHz relevé au <strong>Point B</strong> : <code>RT-WIFI</code> passe à -64 dBm (SNR 37) et <code>eduroam</code> à -82 dBm, tandis que <code>Kampus</code> devient hors de portée.</div>
+                </a>
+                <a href="#wifi-shot-6" class="shot-card">
+                    <img src="images/wifi-06-cartographie-wifi.png" alt="Cartographie de couverture WiFi sur le plan quadrillé du bâtiment">
+                    <div class="shot-caption">Cartographie de couverture du canal 1 (<code>RT-WIFI</code>) par interpolation linéaire sur le plan quadrillé (rouge orangé = signal fort autour de -62/-64 dBm, jaune = atténuation progressive jusqu'à -67 dBm).</div>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- ZOOM PLEIN ÉCRAN 100 % CSS (:target) -->
+    <div class="lightbox" id="wifi-shot-1">
+        <a href="#captures" class="lightbox-backdrop" aria-label="Fermer l'image"></a>
+        <img src="images/wifi-01-spectre-salle.png" alt="Spectre WiFi 2,4 GHz relevé avec NetSpot en salle de TP">
+        <div class="lightbox-caption">Acquisition spectrale avec NetSpot en salle de TP (bande 2,4 GHz) : relevé de RT-WIFI (-49 dBm), eduroam (-72 dBm) et Kampus (-83 dBm).</div>
+    </div>
+
+    <div class="lightbox" id="wifi-shot-2">
+        <a href="#captures" class="lightbox-backdrop" aria-label="Fermer l'image"></a>
+        <img src="images/wifi-02-graphique-mw.png" alt="Histogramme comparatif des puissances en milliwatts">
+        <div class="lightbox-caption">Comparaison des puissances crêtes converties en milliwatts (mW) : intérêt de l'échelle logarithmique en dBm.</div>
+    </div>
+
+    <div class="lightbox" id="wifi-shot-3">
+        <a href="#captures" class="lightbox-backdrop" aria-label="Fermer l'image"></a>
+        <img src="images/wifi-05-plan-points-bd.png" alt="Localisation des points de mesure B et D sur le plan du département RT">
+        <div class="lightbox-caption">Repérage des deux points de mesure nomades (Point B et Point D) sur le plan du bâtiment Enseignement R&amp;T.</div>
+    </div>
+
+    <div class="lightbox" id="wifi-shot-4">
+        <a href="#captures" class="lightbox-backdrop" aria-label="Fermer l'image"></a>
+        <img src="images/wifi-03-mesures-point-d.png" alt="Relevé détaillé des réseaux WiFi au Point D">
+        <div class="lightbox-caption">Relevé des paramètres radio au Point D : RT-WIFI à -67 dBm, Kampus à -83 dBm et eduroam à -85 dBm.</div>
+    </div>
+
+    <div class="lightbox" id="wifi-shot-5">
+        <a href="#captures" class="lightbox-backdrop" aria-label="Fermer l'image"></a>
+        <img src="images/wifi-04-spectre-point-b.png" alt="Spectre des canaux 2,4 GHz au Point B">
+        <div class="lightbox-caption">Spectre 2,4 GHz relevé au Point B : RT-WIFI à -64 dBm, eduroam à -82 dBm, Kampus hors de portée.</div>
+    </div>
+
+    <div class="lightbox" id="wifi-shot-6">
+        <a href="#captures" class="lightbox-backdrop" aria-label="Fermer l'image"></a>
+        <img src="images/wifi-06-cartographie-wifi.png" alt="Cartographie de couverture WiFi sur le plan quadrillé du bâtiment">
+        <div class="lightbox-caption">Cartographie de couverture du canal 1 (RT-WIFI) par interpolation linéaire sur le plan quadrillé du bâtiment R&amp;T.</div>
+    </div>
+
+</body>
+</html>
